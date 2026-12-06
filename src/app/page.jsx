@@ -1,5 +1,6 @@
 "use client";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 import webdev from "../../public/webdev.json";
 import { motion } from "framer-motion";
 import { heroSvg } from "@/animation";

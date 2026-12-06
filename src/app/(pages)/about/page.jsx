@@ -1,6 +1,7 @@
 "use client";
 import { motion, useInView } from "framer-motion";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 import skills from "../../../../public/skills.json";
 import { mySkills, experienceData } from "@/utils";
 import React, { useRef } from "react";
