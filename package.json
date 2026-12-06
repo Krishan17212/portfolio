@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "next lint"
   },
+  "engines": {
+    "node": ">=26"
+  },
   "dependencies": {
     "@emailjs/browser": "^4.1.0",
     "framer-motion": "^11.0.3",
