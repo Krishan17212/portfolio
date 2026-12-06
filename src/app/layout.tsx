@@ -10,10 +10,19 @@ import "./globals.css";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
 
+const title = `${PROFILE.name} · ${PROFILE.role}`;
+const description =
+  "JavaScript developer and Senior HubSpot CMS Specialist with 5+ years building pixel-perfect websites, React and Next.js apps, HubSpot themes, portals and integrations.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.siteUrl),
-  title: `${PROFILE.name} · ${PROFILE.role}`,
-  description: PROFILE.short,
+  title,
+  description,
+  authors: [{ name: PROFILE.name, url: PROFILE.siteUrl }],
+  keywords: ["Krishan Kumar", "JavaScript developer", "React developer", "Next.js developer", "TypeScript", "HubSpot CMS developer", "HubSpot developer", "Node.js", "portfolio"],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", title, description, siteName: PROFILE.name },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {

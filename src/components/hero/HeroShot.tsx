@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import Image from "next/image";
 import { useRef } from "react";
 import { openProject } from "@/lib/events";
@@ -9,7 +10,7 @@ import { PROJECTS } from "@/data/portfolio";
 /** The flagship project, tilted back in 3D; it flattens as it scrolls into view. */
 export default function HeroShot() {
   const ref = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const p = PROJECTS.find((x) => x.featured) ?? PROJECTS[0];
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const rotateX = useTransform(scrollYProgress, [0, 1], [24, 0]);

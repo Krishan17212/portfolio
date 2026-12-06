@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Krishan Kumar · Portfolio
 
-## Getting Started
+My personal portfolio: a single-page site with an "aurora" look (drifting gradients behind frosted glass) in light and dark mode.
 
-First, run the development server:
+**Live:** https://portfolio-krishan-kumars-projects.vercel.app
+
+![Portfolio screenshot](docs/screenshot.jpg)
+
+## Features
+
+- Hero with a rotating "building with…" word, count-up stats and a 3D project shot that flattens as you scroll
+- Projects grid with filters (client work / full-stack / frontend), tilt cards and a case-study modal
+- HubSpot expertise, experience timeline and grouped skill stack
+- ⌘K / Ctrl K command palette to jump to sections and projects
+- Contact form powered by EmailJS
+- Light/dark theme (follows the system by default), reduced-motion support, SEO metadata and an Open Graph image
+
+## Stack
+
+Next.js 14 (App Router) · TypeScript · Tailwind CSS · Motion · next-themes · EmailJS · react-icons
+
+## Run locally
+
+Requires Node 26 (see `.nvmrc`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The contact form needs an EmailJS account. Create `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+NEXT_PUBLIC_SERVICE_ID=your_service_id
+NEXT_PUBLIC_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_PUBLIC_ID=your_public_key
+```
 
-## Learn More
+The template receives `user_name`, `user_email` and `user_message`.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+All text, projects, experience and skills live in [`src/data/portfolio.ts`](src/data/portfolio.ts). Project screenshots go in `public/projects/`. To offer a résumé download, add `public/resume.pdf` and set `RESUME_PDF = "/resume.pdf"` in the data file.

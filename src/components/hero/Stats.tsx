@@ -1,6 +1,7 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, motion, useInView } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useEffect, useRef, useState } from "react";
 import { reveal, stagger } from "@/lib/motion";
 import { STATS } from "@/data/portfolio";
@@ -8,7 +9,7 @@ import { STATS } from "@/data/portfolio";
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [n, setN] = useState(value);
 
   useEffect(() => {

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import type { PointerEvent } from "react";
 import { LuArrowUpRight } from "react-icons/lu";
 import { TYPE_LABEL, type Project } from "@/data/portfolio";
@@ -8,7 +9,7 @@ import ProjectMedia from "./ProjectMedia";
 
 /** Glass project card that tilts toward the cursor, with a soft glare. Flat on touch and reduced motion. */
 export default function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: (id: string) => void }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const rx = useSpring(0, { stiffness: 250, damping: 22 });
   const ry = useSpring(0, { stiffness: 250, damping: 22 });
   const gx = useMotionValue(50);
