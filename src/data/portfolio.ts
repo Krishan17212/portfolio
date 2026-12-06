@@ -70,8 +70,8 @@ export const STATS = [
 /** From the LinkedIn "About" section. Plain strings with **bold** markers. */
 export const ABOUT = [
   "I'm a **JavaScript developer** with **5+ years** of experience building web interfaces, taking client projects from scratch to **pixel-perfect, fully working websites** from Figma, Adobe XD and PSD designs.",
-  "My core stack is **React, Next.js and TypeScript**. I've also spent a lot of time as a **HubSpot developer**: themes and modules in HubL, custom forms, serverless functions, email templates and CRM-connected customer portals.",
-  "Now I'm growing into **backend engineering** with Node.js, Express, PostgreSQL, Prisma, Redis, Docker and CI/CD, with a focus on clean architecture, auth and scalable API design.",
+  "My core stack is **React, Next.js and TypeScript**. Today I'm a **Senior HubSpot CMS Specialist at OneMetric**, building themes and modules, customer portals, CRM UI cards, custom-coded workflows, serverless functions and full-stack apps on the HubSpot APIs.",
+  "On the **backend** I build REST APIs with Node.js and Express on PostgreSQL and MongoDB, using Prisma, NeonDB and Supabase. Next up: Redis, Docker and CI/CD, with a focus on clean architecture, auth and scalable API design.",
 ];
 
 export const OFF_THE_CLOCK = [
@@ -82,13 +82,18 @@ export const OFF_THE_CLOCK = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    // TODO_CONFIRM: Krishan will send the company, title and dates for after Jan 2024.
+    // TODO_CONFIRM: start month at OneMetric.
     when: "2024 — Now",
-    role: "TODO_CONFIRM",
-    company: "TODO_CONFIRM",
-    points: [],
-    stack: [],
-    confirmed: false,
+    role: "Senior HubSpot CMS Specialist",
+    company: "OneMetric (formerly Growtomation)",
+    points: [
+      "Custom HubSpot themes, modules and reusable components, plus customer portals and custom dashboards",
+      "Custom UI cards and CRM extensions, working with CRM objects, properties and associations",
+      "Workflows, custom-coded workflows and serverless functions for custom business logic",
+      "Full-stack apps and integrations on the HubSpot APIs, with Node.js, Express, PostgreSQL, MongoDB and Prisma",
+    ],
+    stack: ["HubSpot CMS", "HubSpot CRM", "Node.js", "Express", "PostgreSQL", "Prisma", "Supabase"],
+    confirmed: true,
   },
   {
     when: "May 2021 — Jan 2024",
@@ -233,20 +238,22 @@ export const MORE_REPOS = [
 ];
 
 export const HUBSPOT = [
+  { title: "Themes & modules", desc: "Custom HubSpot themes, modules and reusable components in HubL" },
   { title: "Pages & landing pages", desc: "Web pages and landing pages built on HubSpot CMS" },
-  { title: "Themes & modules", desc: "Custom HubSpot themes and modules written in HubL" },
-  { title: "Custom forms", desc: "Custom HubSpot forms with their own logic" },
-  { title: "Serverless functions", desc: "Backend logic running on HubSpot serverless functions" },
-  { title: "Bypass server", desc: "A bypass server for HubSpot, running on a different platform" },
+  { title: "Customer portals", desc: "CMS + CRM portals and custom dashboards for clients" },
+  { title: "UI cards & CRM extensions", desc: "Custom UI cards and extensions inside the HubSpot CRM" },
+  { title: "Workflows", desc: "Workflows and custom-coded workflows for CRM automation" },
+  { title: "Serverless functions", desc: "Custom business logic on HubSpot serverless functions" },
+  { title: "API integrations", desc: "Full-stack apps and third-party platforms connected through HubSpot APIs, including a bypass server" },
+  { title: "Custom forms", desc: "HubSpot forms with their own custom logic" },
   { title: "Email templates", desc: "Drag-and-drop and hand-coded HubSpot email templates" },
-  { title: "CRM portals", desc: "CMS + CRM integration for client dashboards and customer portals" },
 ];
 
 export const SKILLS: Record<string, string[]> = {
   Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "SCSS", "jQuery", "Redux Toolkit", "TanStack Query", "Motion"],
-  Backend: ["Node.js", "Express", "PostgreSQL", "Prisma", "MongoDB", "REST APIs", "Auth"],
+  Backend: ["Node.js", "Express", "REST APIs", "Serverless functions", "PostgreSQL", "MongoDB", "Prisma", "NeonDB", "Supabase"],
   "Learning now": ["Redis", "Docker", "CI/CD", "Clean architecture", "Scalable API design"],
-  "HubSpot CMS": ["HubL", "HubDB", "Themes & modules", "Custom forms", "Serverless functions", "Email templates", "CRM integration"],
+  HubSpot: ["HubSpot CMS", "HubSpot CRM", "HubL", "HubDB", "Workflows", "Custom-coded workflows", "UI cards", "HubSpot APIs", "Email templates"],
   Design: ["Figma", "Adobe XD", "Photoshop", "Illustrator", "PSD → HTML"],
-  Tools: ["Git", "Vercel", "Clerk", "Stripe", "Recharts"],
+  Tools: ["Git", "Vercel", "Clerk", "Stripe", "Third-party APIs"],
 };
