@@ -3,11 +3,12 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
+import { openProject } from "@/lib/events";
 import { PROJECTS } from "@/data/portfolio";
 
 /** The flagship project, tilted back in 3D; it flattens as it scrolls into view. */
 export default function HeroShot() {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
   const p = PROJECTS.find((x) => x.featured) ?? PROJECTS[0];
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
@@ -17,12 +18,13 @@ export default function HeroShot() {
 
   return (
     <div className="mt-8 w-full max-w-[1040px] [perspective:1400px]">
-      <motion.a
+      <motion.button
         ref={ref}
-        href="#work"
-        aria-label={`${p.name}: see it in my work`}
+        type="button"
+        onClick={() => openProject(p.id)}
+        aria-label={`Open ${p.name} details`}
         style={reduce ? undefined : { rotateX, scale, opacity }}
-        className="glass relative block !rounded-[28px] p-2.5 sm:p-2.5"
+        className="glass relative block w-full !rounded-[28px] p-2.5"
       >
         {p.image && (
           <Image
@@ -45,7 +47,7 @@ export default function HeroShot() {
             className="hidden rounded-[20px] dark:block"
           />
         )}
-      </motion.a>
+      </motion.button>
     </div>
   );
 }

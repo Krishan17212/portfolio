@@ -1,0 +1,27 @@
+import Image from "next/image";
+import { cn } from "@/lib/cn";
+import type { Project } from "@/data/portfolio";
+
+/** Screenshot (with a dark-theme variant) or a styled placeholder for projects without one. */
+export default function ProjectMedia({ project: p, sizes, className }: { project: Project; sizes: string; className?: string }) {
+  if (!p.image) {
+    return (
+      <div
+        className={cn("relative grid h-full w-full place-items-center bg-surface-2", className)}
+        style={{ background: "radial-gradient(60% 80% at 20% 20%, #7c3aed55, transparent), radial-gradient(60% 80% at 90% 90%, #0ea5e955, transparent)" }}
+      >
+        {p.status && (
+          <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[11px] text-amber-200">{p.status}</span>
+        )}
+        <span className="text-[clamp(28px,4vw,44px)] font-bold tracking-[-0.03em]">{p.name}</span>
+      </div>
+    );
+  }
+  const img = "h-full w-full object-cover object-top";
+  return (
+    <>
+      <Image src={p.image} alt={`${p.name} screenshot`} fill sizes={sizes} className={cn(img, p.imageDark && "dark:hidden", className)} />
+      {p.imageDark && <Image src={p.imageDark} alt={`${p.name} screenshot`} fill sizes={sizes} className={cn(img, "hidden dark:block", className)} />}
+    </>
+  );
+}

@@ -1,0 +1,127 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { LuArrowUpRight, LuGithub, LuX } from "react-icons/lu";
+import { TYPE_LABEL, type Project } from "@/data/portfolio";
+import ProjectMedia from "./ProjectMedia";
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Case-study view: summary, what I built, stack and links. Traps focus, closes on Esc/backdrop. */
+export default function ProjectModal({ project: p, onClose }: { project: Project | null; onClose: () => void }) {
+  const dialog = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!p) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // Focus the close button once the dialog is in the DOM.
+    const t = setTimeout(() => dialog.current?.querySelector<HTMLElement>("[data-close]")?.focus(), 30);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !dialog.current) return;
+      const els = [...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (!els.length) return;
+      const first = els[0];
+      const last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      opener?.focus?.();
+    };
+  }, [p, onClose]);
+
+  return (
+    <AnimatePresence>
+      {p && (
+        <div className="fixed inset-0 z-[70] grid place-items-center p-3">
+          <motion.div
+            className="absolute inset-0 bg-[#02061799] backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+          />
+          <motion.div
+            ref={dialog}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-title"
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 320, damping: 30 }}
+            className="relative max-h-[calc(100vh-40px)] w-full max-w-[860px] overflow-auto rounded-[28px] border border-line bg-bg shadow-2xl"
+          >
+            <button
+              data-close
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="absolute right-3 top-3 z-10 grid h-[38px] w-[38px] place-items-center rounded-full bg-black/55 text-white"
+            >
+              <LuX className="h-[18px] w-[18px]" />
+            </button>
+            <div className="relative aspect-[16/8] overflow-hidden border-b border-line">
+              <ProjectMedia project={p} sizes="860px" />
+            </div>
+            <div className="grid gap-7 p-5 sm:p-7 md:grid-cols-[3fr_2fr]">
+              <div>
+                <h2 id="project-title" className="text-[32px] font-bold leading-tight tracking-[-0.03em]">
+                  {p.name}
+                </h2>
+                <p className="mt-1 text-sm text-muted">
+                  {TYPE_LABEL[p.type]} · {p.year}
+                  {p.status ? ` · ${p.status}` : ""}
+                </p>
+                <p className="mt-3.5">{p.summary}</p>
+                <h3 className="mb-2.5 mt-5 text-xs font-semibold uppercase tracking-[0.1em] text-muted">What I built</h3>
+                <ul className="ml-[18px] grid list-disc gap-1.5 text-[15px]">
+                  {p.built.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Stack</h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {p.stack.map((t) => (
+                    <span key={t} className="chip">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted">Links</h3>
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center">
+                    Live site <LuArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                )}
+                {p.code && (
+                  <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn-ghost justify-center">
+                    <LuGithub className="h-4 w-4" aria-hidden /> Source code
+                  </a>
+                )}
+                {!p.code && p.type === "client" && <p className="text-[13px] text-muted">Client project: the code is private.</p>}
+                {!p.live && p.status && <p className="text-[13px] text-muted">Live demo coming soon.</p>}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
