@@ -2,92 +2,298 @@
 
 import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState, type FormEvent } from "react";
-import { LuCheck, LuGithub, LuLinkedin, LuLoader2, LuMail } from "react-icons/lu";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  LuCheck,
+  LuGithub,
+  LuLinkedin,
+  LuLoader2,
+  LuMail,
+} from "react-icons/lu";
 import { inView, reveal } from "@/lib/motion";
 import { LINKS } from "@/data/portfolio";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Field = "user_name" | "user_email" | "user_message";
+type Values = Record<Field, string>;
+type Errors = Partial<Record<Field, string>>;
 
-// Same EmailJS env vars and field names as the old contact page, so the existing template keeps working.
+// EmailJS keys (the "To Email" is set in the EmailJS template)
 const SERVICE = process.env.NEXT_PUBLIC_SERVICE_ID;
 const TEMPLATE = process.env.NEXT_PUBLIC_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_ID;
 
-const field =
-  "w-full rounded-2xl border border-line bg-surface-2 px-3.5 py-3 outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-[3px] focus:ring-accent-soft";
+const LIMITS = { name: [2, 60], message: [20, 2000] } as const;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const COOLDOWN_MS = 30_000;
+const EMPTY: Values = { user_name: "", user_email: "", user_message: "" };
 
-export default function Contact() {
-  const form = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<Status>("idle");
+const validate = (v: Values): Errors => {
+  const e: Errors = {};
+  const name = v.user_name.trim();
+  const email = v.user_email.trim();
+  const msg = v.user_message.trim();
+  if (!name) e.user_name = "Please enter your name.";
+  else if (name.length < LIMITS.name[0]) e.user_name = "Name looks too short.";
+  else if (name.length > LIMITS.name[1])
+    e.user_name = `Keep it under ${LIMITS.name[1]} characters.`;
+  if (!email) e.user_email = "Please enter your email so I can reply.";
+  else if (!EMAIL_RE.test(email))
+    e.user_email = "That email doesn't look right.";
+  if (!msg) e.user_message = "Please write a message.";
+  else if (msg.length < LIMITS.message[0])
+    e.user_message = `A little more detail please (at least ${LIMITS.message[0]} characters).`;
+  else if (msg.length > LIMITS.message[1])
+    e.user_message = `Please keep it under ${LIMITS.message[1]} characters.`;
+  return e;
+};
+
+const field =
+  "w-full rounded-2xl border bg-surface-2 px-3.5 py-3 outline-none transition placeholder:text-muted/70 focus:ring-[3px]";
+const fieldState = (bad: boolean) =>
+  bad
+    ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20"
+    : "border-line focus:border-accent focus:ring-accent-soft";
+
+const FieldError = ({ id, msg }: { id: string; msg?: string }) => {
+  return (
+    <span
+      id={id}
+      className="min-h-[18px] text-[12.5px] font-medium text-rose-600 dark:text-rose-400"
+      aria-live="polite"
+    >
+      {msg}
+    </span>
+  );
+};
+
+const Contact = () => {
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const lastSent = useRef(0);
+  const refs = {
+    user_name: useRef<HTMLInputElement>(null),
+    user_email: useRef<HTMLInputElement>(null),
+    user_message: useRef<HTMLTextAreaElement>(null),
+  };
+
+  const errors = validate(values);
+  const show = (f: Field) => (touched[f] ? errors[f] : undefined);
+  const msgLen = values.user_message.trim().length;
+
+  const change =
+    (f: Field) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setValues((v) => ({ ...v, [f]: e.target.value }));
+      setSuccess(false);
+      setError(false);
+    };
+  const blur = (f: Field) => () => setTouched((t) => ({ ...t, [f]: true }));
 
   const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const el = form.current;
-    if (!el || status === "sending") return;
-    if (!el.checkValidity()) return el.reportValidity();
+    if (loading) return;
+    setTouched({ user_name: true, user_email: true, user_message: true });
+    const bad = (Object.keys(refs) as Field[]).find((f) => errors[f]);
+    if (bad) return refs[bad].current?.focus();
+    // Bot filled the hidden field
+    if (honeypot) return setSuccess(true);
+    if (Date.now() - lastSent.current < COOLDOWN_MS) return setSuccess(true);
     if (!SERVICE || !TEMPLATE || !PUBLIC_KEY) {
-      console.error("EmailJS env vars are missing (NEXT_PUBLIC_SERVICE_ID, NEXT_PUBLIC_TEMPLATE_ID, NEXT_PUBLIC_PUBLIC_ID).");
-      return setStatus("error");
+      console.error(
+        "EmailJS env vars are missing (NEXT_PUBLIC_SERVICE_ID, NEXT_PUBLIC_TEMPLATE_ID, NEXT_PUBLIC_PUBLIC_ID).",
+      );
+      return setError(true);
     }
-    setStatus("sending");
+    setLoading(true);
     try {
-      await emailjs.sendForm(SERVICE, TEMPLATE, el, { publicKey: PUBLIC_KEY });
-      el.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("error");
+      await emailjs.send(
+        SERVICE,
+        TEMPLATE,
+        {
+          user_name: values.user_name.trim(),
+          user_email: values.user_email.trim(),
+          user_message: values.user_message.trim(),
+        },
+        { publicKey: PUBLIC_KEY },
+      );
+      lastSent.current = Date.now();
+      setValues(EMPTY);
+      setTouched({});
+      setSuccess(true);
+    } catch (err) {
+      console.error(err);
+      setError(true);
     }
+    setLoading(false);
   };
 
   return (
-    <section id="contact" className="pt-[120px]" aria-labelledby="contact-title">
-      <motion.div variants={reveal} {...inView} className="glass grid gap-8 p-[22px] sm:p-9 md:grid-cols-[1fr_1.3fr]">
+    <section
+      id="contact"
+      className="pt-[120px]"
+      aria-labelledby="contact-title"
+    >
+      <motion.div
+        variants={reveal}
+        {...inView}
+        className="glass grid gap-8 p-[22px] sm:p-9 md:grid-cols-[1fr_1.3fr]"
+      >
         <div>
           <span className="eyebrow">Contact</span>
-          <h2 id="contact-title" className="mb-3 mt-2.5 text-[clamp(34px,4.6vw,56px)] font-extrabold leading-[1.02] tracking-[-0.045em]">
+          <h2
+            id="contact-title"
+            className="mb-3 mt-2.5 text-[clamp(34px,4.6vw,56px)] font-extrabold leading-[1.02] tracking-[-0.045em]"
+          >
             Let&apos;s build something <span className="text-grad">great.</span>
           </h2>
-          <p className="text-muted">Hiring for a frontend or full-stack role, or need help with HubSpot? I usually reply within a day.</p>
+          <p className="text-muted">
+            Hiring for a frontend or full-stack role, or need help with HubSpot?
+            I usually reply within a day.
+          </p>
           <div className="mt-[22px] flex flex-wrap gap-2">
-            <a className="btn-ghost" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+            <a
+              className="btn-ghost"
+              href={LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <LuLinkedin className="h-4 w-4" aria-hidden /> LinkedIn
             </a>
-            <a className="btn-ghost" href={LINKS.github} target="_blank" rel="noopener noreferrer">
+            <a
+              className="btn-ghost"
+              href={LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <LuGithub className="h-4 w-4" aria-hidden /> GitHub
             </a>
           </div>
         </div>
 
-        <form ref={form} onSubmit={send} noValidate className="grid gap-3">
-          <div className="grid gap-3 sm:grid-cols-2">
+        <form
+          onSubmit={send}
+          noValidate
+          className="grid gap-1.5"
+          aria-describedby="contact-title"
+        >
+          {/* Honeypot */}
+          <input
+            type="text"
+            name="company_website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            className="absolute -left-[9999px] h-0 w-0 opacity-0"
+          />
+          <div className="grid gap-x-3 gap-y-1.5 sm:grid-cols-2">
             <label className="grid gap-1.5 text-[13px] font-medium text-muted">
               Name
-              <input name="user_name" required autoComplete="name" placeholder="Jane from Acme" className={field} />
+              <input
+                ref={refs.user_name}
+                name="user_name"
+                value={values.user_name}
+                onChange={change("user_name")}
+                onBlur={blur("user_name")}
+                maxLength={LIMITS.name[1]}
+                autoComplete="name"
+                placeholder="Jane from Acme"
+                aria-invalid={!!show("user_name")}
+                aria-describedby="err-name"
+                className={`${field} ${fieldState(!!show("user_name"))}`}
+              />
+              <FieldError id="err-name" msg={show("user_name")} />
             </label>
             <label className="grid gap-1.5 text-[13px] font-medium text-muted">
               Email
-              <input name="user_email" type="email" required autoComplete="email" placeholder="jane@acme.com" className={field} />
+              <input
+                ref={refs.user_email}
+                name="user_email"
+                type="email"
+                inputMode="email"
+                value={values.user_email}
+                onChange={change("user_email")}
+                onBlur={blur("user_email")}
+                maxLength={120}
+                autoComplete="email"
+                placeholder="jane@acme.com"
+                aria-invalid={!!show("user_email")}
+                aria-describedby="err-email"
+                className={`${field} ${fieldState(!!show("user_email"))}`}
+              />
+              <FieldError id="err-email" msg={show("user_email")} />
             </label>
           </div>
           <label className="grid gap-1.5 text-[13px] font-medium text-muted">
-            Message
-            <textarea name="user_message" rows={5} required placeholder="We're hiring a frontend developer…" className={`${field} resize-y`} />
+            <span className="flex justify-between">
+              Message
+              <span
+                className={
+                  msgLen > LIMITS.message[1]
+                    ? "text-rose-600 dark:text-rose-400"
+                    : "text-muted/80"
+                }
+                aria-hidden
+              >
+                {msgLen}/{LIMITS.message[1]}
+              </span>
+            </span>
+            <textarea
+              ref={refs.user_message}
+              name="user_message"
+              rows={5}
+              value={values.user_message}
+              onChange={change("user_message")}
+              onBlur={blur("user_message")}
+              placeholder="We're hiring a frontend developer…"
+              aria-invalid={!!show("user_message")}
+              aria-describedby="err-message"
+              className={`${field} ${fieldState(!!show("user_message"))} resize-y`}
+            />
+            <FieldError id="err-message" msg={show("user_message")} />
           </label>
           <div className="flex flex-wrap items-center gap-3.5">
-            <button type="submit" className="btn-primary disabled:opacity-70" disabled={status === "sending"}>
-              {status === "sending" ? <LuLoader2 className="h-4 w-4 animate-spin" aria-hidden /> : <LuMail className="h-4 w-4" aria-hidden />}
-              {status === "sending" ? "Sending…" : "Send message"}
+            <button
+              type="submit"
+              className="btn-primary disabled:opacity-70"
+              disabled={loading}
+            >
+              {loading ? (
+                <LuLoader2 className="h-4 w-4 animate-spin" aria-hidden />
+              ) : (
+                <LuMail className="h-4 w-4" aria-hidden />
+              )}
+              {loading ? "Sending…" : "Send message"}
             </button>
             <AnimatePresence mode="wait">
-              {status === "sent" && (
-                <motion.span key="ok" role="status" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1.5 text-sm font-semibold text-green-600 dark:text-green-400">
-                  <LuCheck className="h-4 w-4" aria-hidden /> Sent! I&apos;ll reply soon.
+              {success && (
+                <motion.span
+                  key="ok"
+                  role="status"
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center gap-1.5 text-sm font-semibold text-green-600 dark:text-green-400"
+                >
+                  <LuCheck className="h-4 w-4" aria-hidden /> Sent! I&apos;ll
+                  reply soon.
                 </motion.span>
               )}
-              {status === "error" && (
-                <motion.span key="err" role="alert" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="text-sm font-semibold text-rose-600 dark:text-rose-400">
-                  Couldn&apos;t send. Please message me on LinkedIn.
+              {error && (
+                <motion.span
+                  key="err"
+                  role="alert"
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="text-sm font-semibold text-rose-600 dark:text-rose-400"
+                >
+                  Couldn&apos;t send right now. Please try again, or message me
+                  on LinkedIn.
                 </motion.span>
               )}
             </AnimatePresence>
@@ -96,4 +302,6 @@ export default function Contact() {
       </motion.div>
     </section>
   );
-}
+};
+
+export default Contact;
