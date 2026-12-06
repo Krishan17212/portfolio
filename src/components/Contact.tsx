@@ -1,6 +1,5 @@
 "use client";
 
-import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
@@ -17,10 +16,10 @@ type Field = "user_name" | "user_email" | "user_message";
 type Values = Record<Field, string>;
 type Errors = Partial<Record<Field, string>>;
 
-// EmailJS keys (the "To Email" is set in the EmailJS template)
-const SERVICE = process.env.NEXT_PUBLIC_SERVICE_ID;
-const TEMPLATE = process.env.NEXT_PUBLIC_TEMPLATE_ID;
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_ID;
+// Web3Forms access key (safe to be public, the inbox is set in the Web3Forms dashboard)
+const ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
+  "cbaec205-4087-4b8a-aef5-cb5f4781de08";
 
 const LIMITS = { name: [2, 60], message: [20, 2000] } as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -101,24 +100,26 @@ const Contact = () => {
     // Bot filled the hidden field
     if (honeypot) return setSuccess(true);
     if (Date.now() - lastSent.current < COOLDOWN_MS) return setSuccess(true);
-    if (!SERVICE || !TEMPLATE || !PUBLIC_KEY) {
-      console.error(
-        "EmailJS env vars are missing (NEXT_PUBLIC_SERVICE_ID, NEXT_PUBLIC_TEMPLATE_ID, NEXT_PUBLIC_PUBLIC_ID).",
-      );
-      return setError(true);
-    }
     setLoading(true);
     try {
-      await emailjs.send(
-        SERVICE,
-        TEMPLATE,
-        {
-          user_name: values.user_name.trim(),
-          user_email: values.user_email.trim(),
-          user_message: values.user_message.trim(),
+      const name = values.user_name.trim();
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        { publicKey: PUBLIC_KEY },
-      );
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: `New message from ${name} (portfolio)`,
+          from_name: "Portfolio contact form",
+          name,
+          email: values.user_email.trim(),
+          message: values.user_message.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
       lastSent.current = Date.now();
       setValues(EMPTY);
       setTouched({});
