@@ -6,26 +6,46 @@ import { PROJECT_FILTERS, type ProjectType } from "@/data/portfolio";
 
 export type Filter = "all" | ProjectType;
 
-export default function FilterBar({ value, onChange }: { value: Filter; onChange: (f: Filter) => void }) {
+type Props = {
+  value: Filter;
+  onChange: (filter: Filter) => void;
+};
+
+const FilterBar = ({ value, onChange }: Props) => {
   return (
-    <div role="group" aria-label="Filter projects" className="glass inline-flex flex-wrap justify-center gap-1 !rounded-full p-1">
-      {PROJECT_FILTERS.map((f) => (
-        <button
-          key={f.key}
-          type="button"
-          aria-pressed={value === f.key}
-          onClick={() => onChange(f.key)}
-          className={cn(
-            "relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-            value === f.key ? "text-white" : "text-muted hover:text-fg",
-          )}
-        >
-          {value === f.key && (
-            <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-btn" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
-          )}
-          <span className="relative">{f.label}</span>
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label="Filter projects"
+      className="filters flex flex-wrap justify-center gap-1.5"
+    >
+      {PROJECT_FILTERS.map((item) => {
+        const active = value === item.key;
+        return (
+          <button
+            key={item.key}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(item.key)}
+            className={cn(
+              "relative rounded-full border px-3 py-1.5 text-[13px] font-medium backdrop-blur-[10px] transition-colors",
+              active
+                ? "border-transparent text-white"
+                : "border-line bg-surface text-muted hover:text-fg",
+            )}
+          >
+            {active && (
+              <motion.span
+                layoutId="filter-pill"
+                className="absolute inset-0 rounded-full bg-btn"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              />
+            )}
+            <span className="relative">{item.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
-}
+};
+
+export default FilterBar;
