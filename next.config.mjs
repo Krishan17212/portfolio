@@ -1,4 +1,13 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  // The old multi-page site had these routes; keep links to them working.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/portfolio", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
+  },
+};
 
 export default nextConfig;

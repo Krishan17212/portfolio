@@ -1,0 +1,252 @@
+// All portfolio content lives here. Components only render it.
+
+export type ProjectType = "client" | "fullstack" | "frontend";
+
+export interface Project {
+  id: string;
+  name: string;
+  type: ProjectType;
+  year: number;
+  /** Screenshot in /public/projects. null = styled placeholder. */
+  image: string | null;
+  /** Optional dark-theme screenshot. */
+  imageDark?: string;
+  featured?: boolean;
+  status?: string;
+  summary: string;
+  built: string[];
+  stack: string[];
+  live: string | null;
+  code: string | null;
+  note?: string;
+}
+
+export interface Experience {
+  when: string;
+  role: string;
+  company: string;
+  points: string[];
+  stack: string[];
+  /** false = waiting for details from Krishan; hidden on the site. */
+  confirmed: boolean;
+}
+
+export const PROFILE = {
+  name: "Krishan Kumar",
+  role: "JavaScript Developer",
+  short: "5+ years turning designs into pixel-perfect, fully working websites. Now growing into backend engineering.",
+  rotating: ["React", "Next.js", "TypeScript", "HubSpot", "Node.js"],
+  available: true,
+  siteUrl: "https://portfolio-krishan-kumars-projects.vercel.app",
+};
+
+export const LINKS = {
+  github: "https://github.com/Krishan17212",
+  linkedin: "https://www.linkedin.com/in/krishan-kumar04/",
+  instagram: "https://www.instagram.com/kkprabhakar1008/",
+};
+
+/** Drop a PDF at public/resume.pdf and set this to "/resume.pdf"; until then the button opens LinkedIn. */
+export const RESUME_PDF: string | null = null;
+export const RESUME = RESUME_PDF
+  ? { href: RESUME_PDF, label: "Résumé", download: true }
+  : { href: LINKS.linkedin, label: "Résumé", download: false };
+
+export const NAV = [
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "hubspot", label: "HubSpot" },
+  { id: "experience", label: "Experience" },
+  { id: "stack", label: "Stack" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+export const STATS = [
+  { value: 5, suffix: "+", label: "years building for the web" },
+  { value: 3, suffix: "", label: "client sites I shipped, still live" },
+  { value: 11, suffix: "", label: "public repos on GitHub" },
+];
+
+/** From the LinkedIn "About" section. Plain strings with **bold** markers. */
+export const ABOUT = [
+  "I'm a **JavaScript developer** with **5+ years** of experience building web interfaces, taking client projects from scratch to **pixel-perfect, fully working websites** from Figma, Adobe XD and PSD designs.",
+  "My core stack is **React, Next.js and TypeScript**. I've also spent a lot of time as a **HubSpot developer**: themes and modules in HubL, custom forms, serverless functions, email templates and CRM-connected customer portals.",
+  "Now I'm growing into **backend engineering** with Node.js, Express, PostgreSQL, Prisma, Redis, Docker and CI/CD, with a focus on clean architecture, auth and scalable API design.",
+];
+
+export const OFF_THE_CLOCK = [
+  { emoji: "☕", label: "Tea drinker" },
+  { emoji: "🎮", label: "Video games" },
+  { emoji: "📡", label: "Keeping up with new tech" },
+];
+
+export const EXPERIENCE: Experience[] = [
+  {
+    // TODO_CONFIRM: Krishan will send the company, title and dates for after Jan 2024.
+    when: "2024 — Now",
+    role: "TODO_CONFIRM",
+    company: "TODO_CONFIRM",
+    points: [],
+    stack: [],
+    confirmed: false,
+  },
+  {
+    when: "May 2021 — Jan 2024",
+    role: "Front End Developer",
+    company: "Prodigitas",
+    points: [
+      "Built HubSpot themes, modules and email templates for agency clients",
+      "Turned Figma and Adobe XD designs into responsive sites (SciShield, Dare to be Different)",
+      "Built landing pages in React",
+    ],
+    stack: ["HubL", "HubDB", "React", "SCSS"],
+    confirmed: true,
+  },
+  {
+    when: "Mar 2020 — Dec 2020",
+    role: "HubSpot Developer",
+    company: "The WebPlant",
+    points: ["Built client websites on HubSpot CMS and CRM"],
+    stack: ["HubSpot CMS", "HTML", "CSS", "JavaScript"],
+    confirmed: true,
+  },
+];
+
+export const PROJECTS: Project[] = [
+  {
+    id: "weatherlens",
+    name: "WeatherLens",
+    type: "frontend",
+    year: 2026,
+    image: "/projects/weatherlens.jpg",
+    imageDark: "/projects/weatherlens-dark.jpg",
+    featured: true,
+    summary: "A weather app whose whole sky reacts to the conditions, with hourly and rain charts and smart city search.",
+    built: [
+      "Animated skies for 7 conditions (Motion + canvas particles)",
+      "Hourly temperature and 5-day rain charts with Recharts, lazy-loaded",
+      "Debounced city search with keyboard-accessible suggestions",
+      "Auto light/dark theme that follows the weather",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind", "Motion", "Recharts", "React Query"],
+    live: "https://weather-app-sigma-virid-45.vercel.app/",
+    code: "https://github.com/Krishan17212/weather-app",
+  },
+  {
+    id: "evento",
+    name: "Evento",
+    type: "fullstack",
+    year: 2026,
+    image: null,
+    status: "In progress",
+    summary: "An events platform: sign in, create events with images, browse them and buy tickets.",
+    built: [
+      "Clerk auth with a webhook that syncs users to MongoDB",
+      "Server actions for events, categories and orders",
+      "Stripe checkout for tickets",
+      "Image uploads with UploadThing",
+    ],
+    stack: ["Next.js", "TypeScript", "MongoDB", "Clerk", "Stripe", "shadcn/ui"],
+    live: null,
+    code: "https://github.com/Krishan17212/evento_app",
+  },
+  {
+    id: "harrison",
+    name: "Harrison Clarke",
+    type: "client",
+    year: 2023,
+    image: "/projects/harrison.jpg",
+    summary: "Marketing site for a staffing and recruiting firm in cloud, cybersecurity, data and AI. I worked on it for 8–10 months.",
+    built: ["Dynamic pages powered by HubDB", "Lottie animations and external API integrations", "Responsive across devices, in production"],
+    stack: ["HubL", "HubDB", "Lottie", "REST APIs"],
+    live: "https://www.harrisonclarke.com/",
+    code: null,
+  },
+  {
+    id: "scishield",
+    name: "SciShield",
+    type: "client",
+    year: 2023,
+    image: "/projects/scishield.jpg",
+    summary: "A Prodigitas client: pages arrived continuously as Figma designs, and I built, tested and shipped each one.",
+    built: ["A continuous design → build → QA cycle", "Reusable HubL modules backed by HubDB"],
+    stack: ["HubL", "HubDB", "Figma"],
+    live: "https://www.scishield.com/",
+    code: null,
+  },
+  {
+    id: "filmflow",
+    name: "FilmFlow",
+    type: "frontend",
+    year: 2024,
+    image: "/projects/filmflow.jpg",
+    summary: "Find movies and TV shows, and see what's trending and popular.",
+    built: ["Search across movies and TV", "Trending lists with a day/week toggle", "App state with Redux Toolkit"],
+    stack: ["React", "Redux Toolkit", "SCSS", "TMDB API"],
+    live: "https://filmflow-rho.vercel.app/",
+    code: "https://github.com/Krishan17212/filmflow",
+  },
+  {
+    id: "dtbd",
+    name: "Dare to be Different",
+    type: "client",
+    year: 2022,
+    image: "/projects/dtbd.jpg",
+    summary: "Built from scratch on a HubSpot theme boilerplate, from Adobe XD designs to a responsive site.",
+    built: ["A theme built from a boilerplate", "Adobe XD → responsive, multi-device pages"],
+    stack: ["HubL", "HubDB", "Adobe XD"],
+    live: "https://www.dtbdoutdoor.eu/en/",
+    code: null,
+  },
+  {
+    id: "metaverse",
+    name: "Metaverse",
+    type: "frontend",
+    year: 2024,
+    image: "/projects/metaverse.jpg",
+    summary: "A fully responsive, animated landing page.",
+    built: ["Scroll and entrance animations with Framer Motion", "Responsive layout in Tailwind"],
+    stack: ["Next.js", "Framer Motion", "Tailwind"],
+    live: "https://metaverse-drab-eta.vercel.app/",
+    code: "https://github.com/Krishan17212/metaverse",
+  },
+];
+
+export const PROJECT_FILTERS: { key: "all" | ProjectType; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "client", label: "Client work" },
+  { key: "fullstack", label: "Full-stack" },
+  { key: "frontend", label: "Frontend" },
+];
+
+export const TYPE_LABEL: Record<ProjectType, string> = {
+  client: "Client work",
+  fullstack: "Full-stack",
+  frontend: "Frontend",
+};
+
+/** Smaller repos, shown as a compact list under the projects. */
+export const MORE_REPOS = [
+  { repo: "agentic-workspace", desc: "An AI-native workspace that helps you build faster", lang: "TypeScript" },
+  { repo: "express-typescript", desc: "Type-safe REST API with Express and TypeScript", lang: "TypeScript" },
+  { repo: "prisma-with-postgressql", desc: "Backend with Express, Prisma and PostgreSQL", lang: "JavaScript" },
+];
+
+export const HUBSPOT = [
+  { title: "Pages & landing pages", desc: "Web pages and landing pages built on HubSpot CMS" },
+  { title: "Themes & modules", desc: "Custom HubSpot themes and modules written in HubL" },
+  { title: "Custom forms", desc: "Custom HubSpot forms with their own logic" },
+  { title: "Serverless functions", desc: "Backend logic running on HubSpot serverless functions" },
+  { title: "Bypass server", desc: "A bypass server for HubSpot, running on a different platform" },
+  { title: "Email templates", desc: "Drag-and-drop and hand-coded HubSpot email templates" },
+  { title: "CRM portals", desc: "CMS + CRM integration for client dashboards and customer portals" },
+];
+
+export const SKILLS: Record<string, string[]> = {
+  Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "SCSS", "jQuery", "Redux Toolkit", "TanStack Query", "Motion"],
+  Backend: ["Node.js", "Express", "PostgreSQL", "Prisma", "MongoDB", "REST APIs", "Auth"],
+  "Learning now": ["Redis", "Docker", "CI/CD", "Clean architecture", "Scalable API design"],
+  "HubSpot CMS": ["HubL", "HubDB", "Themes & modules", "Custom forms", "Serverless functions", "Email templates", "CRM integration"],
+  Design: ["Figma", "Adobe XD", "Photoshop", "Illustrator", "PSD → HTML"],
+  Tools: ["Git", "Vercel", "Clerk", "Stripe", "Recharts"],
+};
