@@ -1,10 +1,9 @@
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import Hero from "@/components/hero/Hero";
+import HubSpot from "@/components/HubSpot";
 import Projects from "@/components/projects/Projects";
-import { NAV } from "@/data/portfolio";
-
-// Remaining sections are filled in phase by phase; their ids are in place so the nav works.
-const TODO = NAV.filter((n) => n.id !== "about" && n.id !== "work");
+import Stack from "@/components/Stack";
 
 export default function Home() {
   return (
@@ -12,9 +11,11 @@ export default function Home() {
       <Hero />
       <About />
       <Projects />
-      {TODO.map(({ id }) => (
-        <section key={id} id={id} className="min-h-[40vh]" />
-      ))}
+      <HubSpot />
+      <Experience />
+      <Stack />
+      {/* Contact arrives in phase 5. */}
+      <section id="contact" className="min-h-[40vh]" />
     </main>
   );
 }
