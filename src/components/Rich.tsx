@@ -1,5 +1,11 @@
-/** Renders a string where **double asterisks** mark bold text. */
-export default function Rich({ text, boldClass = "font-semibold text-fg" }: { text: string; boldClass?: string }) {
+// Makes **text** bold
+const Rich = ({
+  text,
+  boldClass = "font-semibold text-fg",
+}: {
+  text: string;
+  boldClass?: string;
+}) => {
   return (
     <>
       {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -13,4 +19,6 @@ export default function Rich({ text, boldClass = "font-semibold text-fg" }: { te
       )}
     </>
   );
-}
+};
+
+export default Rich;

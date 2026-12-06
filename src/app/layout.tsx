@@ -19,9 +19,25 @@ export const metadata: Metadata = {
   title,
   description,
   authors: [{ name: PROFILE.name, url: PROFILE.siteUrl }],
-  keywords: ["Krishan Kumar", "JavaScript developer", "React developer", "Next.js developer", "TypeScript", "HubSpot CMS developer", "HubSpot developer", "Node.js", "portfolio"],
+  keywords: [
+    "Krishan Kumar",
+    "JavaScript developer",
+    "React developer",
+    "Next.js developer",
+    "TypeScript",
+    "HubSpot CMS developer",
+    "HubSpot developer",
+    "Node.js",
+    "portfolio",
+  ],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", title, description, siteName: PROFILE.name },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title,
+    description,
+    siteName: PROFILE.name,
+  },
   twitter: { card: "summary_large_image", title, description },
 };
 

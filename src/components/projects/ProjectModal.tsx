@@ -6,10 +6,16 @@ import { LuArrowUpRight, LuGithub, LuX } from "react-icons/lu";
 import { TYPE_LABEL, type Project } from "@/data/portfolio";
 import ProjectMedia from "./ProjectMedia";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** Case-study view: summary, what I built, stack and links. Traps focus, closes on Esc/backdrop. */
-export default function ProjectModal({ project: p, onClose }: { project: Project | null; onClose: () => void }) {
+const ProjectModal = ({
+  project: p,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) => {
   const dialog = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,8 +23,11 @@ export default function ProjectModal({ project: p, onClose }: { project: Project
     const opener = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // Focus the close button once the dialog is in the DOM.
-    const t = setTimeout(() => dialog.current?.querySelector<HTMLElement>("[data-close]")?.focus(), 30);
+    // Focus close button
+    const t = setTimeout(
+      () => dialog.current?.querySelector<HTMLElement>("[data-close]")?.focus(),
+      30,
+    );
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return onClose();
@@ -80,7 +89,10 @@ export default function ProjectModal({ project: p, onClose }: { project: Project
             </div>
             <div className="grid gap-7 p-5 sm:p-7 md:grid-cols-[3fr_2fr]">
               <div>
-                <h2 id="project-title" className="text-[32px] font-bold leading-tight tracking-[-0.03em]">
+                <h2
+                  id="project-title"
+                  className="text-[32px] font-bold leading-tight tracking-[-0.03em]"
+                >
                   {p.name}
                 </h2>
                 <p className="mt-1 text-sm text-muted">
@@ -88,7 +100,9 @@ export default function ProjectModal({ project: p, onClose }: { project: Project
                   {p.status ? ` · ${p.status}` : ""}
                 </p>
                 <p className="mt-3.5">{p.summary}</p>
-                <h3 className="mb-2.5 mt-5 text-xs font-semibold uppercase tracking-[0.1em] text-muted">What I built</h3>
+                <h3 className="mb-2.5 mt-5 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                  What I built
+                </h3>
                 <ul className="ml-[18px] grid list-disc gap-1.5 text-[15px]">
                   {p.built.map((b) => (
                     <li key={b}>{b}</li>
@@ -96,7 +110,9 @@ export default function ProjectModal({ project: p, onClose }: { project: Project
                 </ul>
               </div>
               <div className="flex flex-col gap-2.5">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Stack</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                  Stack
+                </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {p.stack.map((t) => (
                     <span key={t} className="chip">
@@ -104,19 +120,39 @@ export default function ProjectModal({ project: p, onClose }: { project: Project
                     </span>
                   ))}
                 </div>
-                <h3 className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted">Links</h3>
+                <h3 className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                  Links
+                </h3>
                 {p.live && (
-                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center">
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary justify-center"
+                  >
                     Live site <LuArrowUpRight className="h-4 w-4" aria-hidden />
                   </a>
                 )}
                 {p.code && (
-                  <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn-ghost justify-center">
+                  <a
+                    href={p.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost justify-center"
+                  >
                     <LuGithub className="h-4 w-4" aria-hidden /> Source code
                   </a>
                 )}
-                {!p.code && p.type === "client" && <p className="text-[13px] text-muted">Client project: the code is private.</p>}
-                {!p.live && p.status && <p className="text-[13px] text-muted">Live demo coming soon.</p>}
+                {!p.code && p.type === "client" && (
+                  <p className="text-[13px] text-muted">
+                    Client project: the code is private.
+                  </p>
+                )}
+                {!p.live && p.status && (
+                  <p className="text-[13px] text-muted">
+                    Live demo coming soon.
+                  </p>
+                )}
               </div>
             </div>
           </motion.div>
@@ -124,4 +160,6 @@ export default function ProjectModal({ project: p, onClose }: { project: Project
       )}
     </AnimatePresence>
   );
-}
+};
+
+export default ProjectModal;

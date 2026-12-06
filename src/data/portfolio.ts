@@ -1,4 +1,4 @@
-// All portfolio content lives here. Components only render it.
+// Portfolio content
 
 export type ProjectType = "client" | "fullstack" | "frontend";
 
@@ -7,9 +7,8 @@ export interface Project {
   name: string;
   type: ProjectType;
   year: number;
-  /** Screenshot in /public/projects. null = styled placeholder. */
+  // null shows a placeholder
   image: string | null;
-  /** Optional dark-theme screenshot. */
   imageDark?: string;
   featured?: boolean;
   status?: string;
@@ -27,14 +26,15 @@ export interface Experience {
   company: string;
   points: string[];
   stack: string[];
-  /** false = waiting for details from Krishan; hidden on the site. */
+  // false hides it
   confirmed: boolean;
 }
 
 export const PROFILE = {
   name: "Krishan Kumar",
   role: "JavaScript Developer",
-  short: "5+ years turning designs into pixel-perfect, fully working websites. Now growing into backend engineering.",
+  short:
+    "5+ years turning designs into pixel-perfect, fully working websites. Now growing into backend engineering.",
   rotating: ["React", "Next.js", "TypeScript", "HubSpot", "Node.js"],
   available: true,
   siteUrl: "https://portfolio-krishan-kumars-projects.vercel.app",
@@ -46,7 +46,7 @@ export const LINKS = {
   instagram: "https://www.instagram.com/kkprabhakar1008/",
 };
 
-/** Drop a PDF at public/resume.pdf and set this to "/resume.pdf"; until then the button opens LinkedIn. */
+// Add public/resume.pdf and set this to "/resume.pdf"
 export const RESUME_PDF: string | null = null;
 export const RESUME = RESUME_PDF
   ? { href: RESUME_PDF, label: "Résumé", download: true }
@@ -67,7 +67,7 @@ export const STATS = [
   { value: 11, suffix: "", label: "public repos on GitHub" },
 ];
 
-/** From the LinkedIn "About" section. Plain strings with **bold** markers. */
+// About section (from LinkedIn)
 export const ABOUT = [
   "I'm a **JavaScript developer** with **5+ years** of experience building web interfaces, taking client projects from scratch to **pixel-perfect, fully working websites** from Figma, Adobe XD and PSD designs.",
   "My core stack is **React, Next.js and TypeScript**. Today I'm a **Senior HubSpot CMS Specialist at OneMetric**, building themes and modules, customer portals, CRM UI cards, custom-coded workflows, serverless functions and full-stack apps on the HubSpot APIs.",
@@ -82,7 +82,7 @@ export const OFF_THE_CLOCK = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    // TODO_CONFIRM: start month at OneMetric.
+    // TODO_CONFIRM: start month
     when: "2024 — Now",
     role: "Senior HubSpot CMS Specialist",
     company: "OneMetric (formerly Growtomation)",
@@ -92,7 +92,15 @@ export const EXPERIENCE: Experience[] = [
       "Workflows, custom-coded workflows and serverless functions for custom business logic",
       "Full-stack apps and integrations on the HubSpot APIs, with Node.js, Express, PostgreSQL, MongoDB and Prisma",
     ],
-    stack: ["HubSpot CMS", "HubSpot CRM", "Node.js", "Express", "PostgreSQL", "Prisma", "Supabase"],
+    stack: [
+      "HubSpot CMS",
+      "HubSpot CRM",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Supabase",
+    ],
     confirmed: true,
   },
   {
@@ -126,14 +134,22 @@ export const PROJECTS: Project[] = [
     image: "/projects/weatherlens.jpg",
     imageDark: "/projects/weatherlens-dark.jpg",
     featured: true,
-    summary: "A weather app whose whole sky reacts to the conditions, with hourly and rain charts and smart city search.",
+    summary:
+      "A weather app whose whole sky reacts to the conditions, with hourly and rain charts and smart city search.",
     built: [
       "Animated skies for 7 conditions (Motion + canvas particles)",
       "Hourly temperature and 5-day rain charts with Recharts, lazy-loaded",
       "Debounced city search with keyboard-accessible suggestions",
       "Auto light/dark theme that follows the weather",
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind", "Motion", "Recharts", "React Query"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Motion",
+      "Recharts",
+      "React Query",
+    ],
     live: "https://weather-app-sigma-virid-45.vercel.app/",
     code: "https://github.com/Krishan17212/weather-app",
   },
@@ -144,7 +160,8 @@ export const PROJECTS: Project[] = [
     year: 2026,
     image: null,
     status: "In progress",
-    summary: "An events platform: sign in, create events with images, browse them and buy tickets.",
+    summary:
+      "An events platform: sign in, create events with images, browse them and buy tickets.",
     built: [
       "Clerk auth with a webhook that syncs users to MongoDB",
       "Server actions for events, categories and orders",
@@ -161,8 +178,13 @@ export const PROJECTS: Project[] = [
     type: "client",
     year: 2023,
     image: "/projects/harrison.jpg",
-    summary: "Marketing site for a staffing and recruiting firm in cloud, cybersecurity, data and AI. I worked on it for 8–10 months.",
-    built: ["Dynamic pages powered by HubDB", "Lottie animations and external API integrations", "Responsive across devices, in production"],
+    summary:
+      "Marketing site for a staffing and recruiting firm in cloud, cybersecurity, data and AI. I worked on it for 8–10 months.",
+    built: [
+      "Dynamic pages powered by HubDB",
+      "Lottie animations and external API integrations",
+      "Responsive across devices, in production",
+    ],
     stack: ["HubL", "HubDB", "Lottie", "REST APIs"],
     live: "https://www.harrisonclarke.com/",
     code: null,
@@ -173,8 +195,12 @@ export const PROJECTS: Project[] = [
     type: "client",
     year: 2023,
     image: "/projects/scishield.jpg",
-    summary: "A Prodigitas client: pages arrived continuously as Figma designs, and I built, tested and shipped each one.",
-    built: ["A continuous design → build → QA cycle", "Reusable HubL modules backed by HubDB"],
+    summary:
+      "A Prodigitas client: pages arrived continuously as Figma designs, and I built, tested and shipped each one.",
+    built: [
+      "A continuous design → build → QA cycle",
+      "Reusable HubL modules backed by HubDB",
+    ],
     stack: ["HubL", "HubDB", "Figma"],
     live: "https://www.scishield.com/",
     code: null,
@@ -186,7 +212,11 @@ export const PROJECTS: Project[] = [
     year: 2024,
     image: "/projects/filmflow.jpg",
     summary: "Find movies and TV shows, and see what's trending and popular.",
-    built: ["Search across movies and TV", "Trending lists with a day/week toggle", "App state with Redux Toolkit"],
+    built: [
+      "Search across movies and TV",
+      "Trending lists with a day/week toggle",
+      "App state with Redux Toolkit",
+    ],
     stack: ["React", "Redux Toolkit", "SCSS", "TMDB API"],
     live: "https://filmflow-rho.vercel.app/",
     code: "https://github.com/Krishan17212/filmflow",
@@ -197,8 +227,12 @@ export const PROJECTS: Project[] = [
     type: "client",
     year: 2022,
     image: "/projects/dtbd.jpg",
-    summary: "Built from scratch on a HubSpot theme boilerplate, from Adobe XD designs to a responsive site.",
-    built: ["A theme built from a boilerplate", "Adobe XD → responsive, multi-device pages"],
+    summary:
+      "Built from scratch on a HubSpot theme boilerplate, from Adobe XD designs to a responsive site.",
+    built: [
+      "A theme built from a boilerplate",
+      "Adobe XD → responsive, multi-device pages",
+    ],
     stack: ["HubL", "HubDB", "Adobe XD"],
     live: "https://www.dtbdoutdoor.eu/en/",
     code: null,
@@ -210,7 +244,10 @@ export const PROJECTS: Project[] = [
     year: 2024,
     image: "/projects/metaverse.jpg",
     summary: "A fully responsive, animated landing page.",
-    built: ["Scroll and entrance animations with Framer Motion", "Responsive layout in Tailwind"],
+    built: [
+      "Scroll and entrance animations with Framer Motion",
+      "Responsive layout in Tailwind",
+    ],
     stack: ["Next.js", "Framer Motion", "Tailwind"],
     live: "https://metaverse-drab-eta.vercel.app/",
     code: "https://github.com/Krishan17212/metaverse",
@@ -230,30 +267,106 @@ export const TYPE_LABEL: Record<ProjectType, string> = {
   frontend: "Frontend",
 };
 
-/** Smaller repos, shown as a compact list under the projects. */
+// Smaller repos
 export const MORE_REPOS = [
-  { repo: "agentic-workspace", desc: "An AI-native workspace that helps you build faster", lang: "TypeScript" },
-  { repo: "express-typescript", desc: "Type-safe REST API with Express and TypeScript", lang: "TypeScript" },
-  { repo: "prisma-with-postgressql", desc: "Backend with Express, Prisma and PostgreSQL", lang: "JavaScript" },
+  {
+    repo: "agentic-workspace",
+    desc: "An AI-native workspace that helps you build faster",
+    lang: "TypeScript",
+  },
+  {
+    repo: "express-typescript",
+    desc: "Type-safe REST API with Express and TypeScript",
+    lang: "TypeScript",
+  },
+  {
+    repo: "prisma-with-postgressql",
+    desc: "Backend with Express, Prisma and PostgreSQL",
+    lang: "JavaScript",
+  },
 ];
 
 export const HUBSPOT = [
-  { title: "Themes & modules", desc: "Custom HubSpot themes, modules and reusable components in HubL" },
-  { title: "Pages & landing pages", desc: "Web pages and landing pages built on HubSpot CMS" },
-  { title: "Customer portals", desc: "CMS + CRM portals and custom dashboards for clients" },
-  { title: "UI cards & CRM extensions", desc: "Custom UI cards and extensions inside the HubSpot CRM" },
-  { title: "Workflows", desc: "Workflows and custom-coded workflows for CRM automation" },
-  { title: "Serverless functions", desc: "Custom business logic on HubSpot serverless functions" },
-  { title: "API integrations", desc: "Full-stack apps and third-party platforms connected through HubSpot APIs, including a bypass server" },
+  {
+    title: "Themes & modules",
+    desc: "Custom HubSpot themes, modules and reusable components in HubL",
+  },
+  {
+    title: "Pages & landing pages",
+    desc: "Web pages and landing pages built on HubSpot CMS",
+  },
+  {
+    title: "Customer portals",
+    desc: "CMS + CRM portals and custom dashboards for clients",
+  },
+  {
+    title: "UI cards & CRM extensions",
+    desc: "Custom UI cards and extensions inside the HubSpot CRM",
+  },
+  {
+    title: "Workflows",
+    desc: "Workflows and custom-coded workflows for CRM automation",
+  },
+  {
+    title: "Serverless functions",
+    desc: "Custom business logic on HubSpot serverless functions",
+  },
+  {
+    title: "API integrations",
+    desc: "Full-stack apps and third-party platforms connected through HubSpot APIs, including a bypass server",
+  },
   { title: "Custom forms", desc: "HubSpot forms with their own custom logic" },
-  { title: "Email templates", desc: "Drag-and-drop and hand-coded HubSpot email templates" },
+  {
+    title: "Email templates",
+    desc: "Drag-and-drop and hand-coded HubSpot email templates",
+  },
 ];
 
 export const SKILLS: Record<string, string[]> = {
-  Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "SCSS", "jQuery", "Redux Toolkit", "TanStack Query", "Motion"],
-  Backend: ["Node.js", "Express", "REST APIs", "Serverless functions", "PostgreSQL", "MongoDB", "Prisma", "NeonDB", "Supabase"],
-  "Learning now": ["Redis", "Docker", "CI/CD", "Clean architecture", "Scalable API design"],
-  HubSpot: ["HubSpot CMS", "HubSpot CRM", "HubL", "HubDB", "Workflows", "Custom-coded workflows", "UI cards", "HubSpot APIs", "Email templates"],
+  Frontend: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Bootstrap",
+    "SCSS",
+    "jQuery",
+    "Redux Toolkit",
+    "TanStack Query",
+    "Motion",
+  ],
+  Backend: [
+    "Node.js",
+    "Express",
+    "REST APIs",
+    "Serverless functions",
+    "PostgreSQL",
+    "MongoDB",
+    "Prisma",
+    "NeonDB",
+    "Supabase",
+  ],
+  "Learning now": [
+    "Redis",
+    "Docker",
+    "CI/CD",
+    "Clean architecture",
+    "Scalable API design",
+  ],
+  HubSpot: [
+    "HubSpot CMS",
+    "HubSpot CRM",
+    "HubL",
+    "HubDB",
+    "Workflows",
+    "Custom-coded workflows",
+    "UI cards",
+    "HubSpot APIs",
+    "Email templates",
+  ],
   Design: ["Figma", "Adobe XD", "Photoshop", "Illustrator", "PSD → HTML"],
   Tools: ["Git", "Vercel", "Clerk", "Stripe", "Third-party APIs"],
 };

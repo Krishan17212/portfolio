@@ -8,12 +8,23 @@ import HeroShot from "./HeroShot";
 import RotatingWord from "./RotatingWord";
 import Stats from "./Stats";
 
-export default function Hero() {
+const Hero = () => {
   return (
-    <section aria-label="Introduction" className="flex flex-col items-center pb-5 pt-14 text-center sm:pt-[84px]">
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-center gap-[22px]">
+    <section
+      aria-label="Introduction"
+      className="flex flex-col items-center pb-5 pt-14 text-center sm:pt-[84px]"
+    >
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        animate="show"
+        className="flex flex-col items-center gap-[22px]"
+      >
         {PROFILE.available && (
-          <motion.span variants={reveal} className="glass inline-flex items-center gap-2 !rounded-full px-3.5 py-1.5 text-[13px] font-medium">
+          <motion.span
+            variants={reveal}
+            className="glass inline-flex items-center gap-2 !rounded-full px-3.5 py-1.5 text-[13px] font-medium"
+          >
             <span className="status-dot" />
             Open to new roles
           </motion.span>
@@ -24,13 +35,23 @@ export default function Hero() {
         >
           {PROFILE.name}
         </motion.h1>
-        <motion.p variants={reveal} className="text-[clamp(19px,2.5vw,28px)] font-semibold text-muted">
-          {PROFILE.role.replace("Developer", "developer")} building with <RotatingWord words={PROFILE.rotating} />
+        <motion.p
+          variants={reveal}
+          className="text-[clamp(19px,2.5vw,28px)] font-semibold text-muted"
+        >
+          {PROFILE.role.replace("Developer", "developer")} building with{" "}
+          <RotatingWord words={PROFILE.rotating} />
         </motion.p>
-        <motion.p variants={reveal} className="max-w-[620px] text-[17px] text-muted">
+        <motion.p
+          variants={reveal}
+          className="max-w-[620px] text-[17px] text-muted"
+        >
           {PROFILE.short}
         </motion.p>
-        <motion.div variants={reveal} className="flex flex-wrap justify-center gap-2.5">
+        <motion.div
+          variants={reveal}
+          className="flex flex-wrap justify-center gap-2.5"
+        >
           <a href="#work" className="btn-primary">
             See my work <LuArrowRight className="h-4 w-4" aria-hidden />
           </a>
@@ -45,4 +66,6 @@ export default function Hero() {
       </div>
     </section>
   );
-}
+};
+
+export default Hero;

@@ -7,12 +7,14 @@ import { useRef } from "react";
 import { openProject } from "@/lib/events";
 import { PROJECTS } from "@/data/portfolio";
 
-/** The flagship project, tilted back in 3D; it flattens as it scrolls into view. */
-export default function HeroShot() {
+const HeroShot = () => {
   const ref = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotionSafe();
   const p = PROJECTS.find((x) => x.featured) ?? PROJECTS[0];
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
   const rotateX = useTransform(scrollYProgress, [0, 1], [24, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.6], [0.35, 1]);
@@ -51,4 +53,6 @@ export default function HeroShot() {
       </motion.button>
     </div>
   );
-}
+};
+
+export default HeroShot;

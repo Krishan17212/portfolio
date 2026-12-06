@@ -1,9 +1,12 @@
 import type { Variants } from "motion/react";
 
-/** Blocks rise into place as they scroll into view. */
 export const reveal: Variants = {
   hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 export const stagger: Variants = {
@@ -11,7 +14,6 @@ export const stagger: Variants = {
   show: { transition: { staggerChildren: 0.08 } },
 };
 
-/** Spread on a motion element so it reveals once when it enters the viewport. */
 export const inView = {
   initial: "hidden",
   whileInView: "show",

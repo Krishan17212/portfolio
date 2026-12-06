@@ -1,13 +1,27 @@
 const BLOBS = [
-  { color: "var(--blob-1)", style: { top: "-22vmax", left: "-12vmax" }, duration: "22s" },
-  { color: "var(--blob-2)", style: { top: "8vmax", right: "-22vmax" }, duration: "28s" },
-  { color: "var(--blob-3)", style: { bottom: "-28vmax", left: "18vmax" }, duration: "34s" },
+  {
+    color: "var(--blob-1)",
+    style: { top: "-22vmax", left: "-12vmax" },
+    duration: "22s",
+  },
+  {
+    color: "var(--blob-2)",
+    style: { top: "8vmax", right: "-22vmax" },
+    duration: "28s",
+  },
+  {
+    color: "var(--blob-3)",
+    style: { bottom: "-28vmax", left: "18vmax" },
+    duration: "34s",
+  },
 ];
 
-/** Drifting colour blobs and a faint grid behind everything. Static under reduced motion (globals.css). */
-export default function AuroraBackground() {
+const AuroraBackground = () => {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
       {BLOBS.map((b, i) => (
         <span
           key={i}
@@ -23,12 +37,17 @@ export default function AuroraBackground() {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: "linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px)",
+          backgroundImage:
+            "linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
-          maskImage: "radial-gradient(ellipse at 50% 0%, #000 15%, transparent 65%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, #000 15%, transparent 65%)",
+          maskImage:
+            "radial-gradient(ellipse at 50% 0%, #000 15%, transparent 65%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse at 50% 0%, #000 15%, transparent 65%)",
         }}
       />
     </div>
   );
-}
+};
+
+export default AuroraBackground;

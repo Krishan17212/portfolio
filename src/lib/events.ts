@@ -1,23 +1,23 @@
-// Tiny cross-component events, so the hero shot and the ⌘K palette can open a project.
+// Open a project or the Cmd + K menu from anywhere
 const OPEN_PROJECT = "portfolio:open-project";
 
-export function openProject(id: string) {
+export const openProject = (id: string) => {
   window.dispatchEvent(new CustomEvent<string>(OPEN_PROJECT, { detail: id }));
-}
+};
 
-export function onOpenProject(fn: (id: string) => void) {
+export const onOpenProject = (fn: (id: string) => void) => {
   const handler = (e: Event) => fn((e as CustomEvent<string>).detail);
   window.addEventListener(OPEN_PROJECT, handler);
   return () => window.removeEventListener(OPEN_PROJECT, handler);
-}
+};
 
 const OPEN_PALETTE = "portfolio:open-palette";
 
-export function openPalette() {
+export const openPalette = () => {
   window.dispatchEvent(new Event(OPEN_PALETTE));
-}
+};
 
-export function onOpenPalette(fn: () => void) {
+export const onOpenPalette = (fn: () => void) => {
   window.addEventListener(OPEN_PALETTE, fn);
   return () => window.removeEventListener(OPEN_PALETTE, fn);
-}
+};

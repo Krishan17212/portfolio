@@ -5,15 +5,23 @@ import { inView, reveal, stagger } from "@/lib/motion";
 import { HUBSPOT } from "@/data/portfolio";
 import Section from "./Section";
 
-export default function HubSpot() {
+const HubSpot = () => {
   return (
     <Section
       id="hubspot"
       eyebrow="HubSpot CMS & CRM"
-      title={<>The whole platform, <span className="text-grad">end to end</span></>}
+      title={
+        <>
+          The whole platform, <span className="text-grad">end to end</span>
+        </>
+      }
       subtitle="From landing pages to customer portals, CRM extensions and integrations."
     >
-      <motion.div variants={stagger} {...inView} className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div
+        variants={stagger}
+        {...inView}
+        className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
+      >
         {HUBSPOT.map((h, i) => (
           <motion.div
             key={h.title}
@@ -30,4 +38,6 @@ export default function HubSpot() {
       </motion.div>
     </Section>
   );
-}
+};
+
+export default HubSpot;

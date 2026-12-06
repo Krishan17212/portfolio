@@ -3,8 +3,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-/** Cycles through words. All words share one grid cell, so the widest one reserves the space. */
-export default function RotatingWord({ words, interval = 2200 }: { words: string[]; interval?: number }) {
+// All words sit in one grid cell so the width doesn't jump
+const RotatingWord = ({
+  words,
+  interval = 2200,
+}: {
+  words: string[];
+  interval?: number;
+}) => {
   const [i, setI] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setI((n) => (n + 1) % words.length), interval);
@@ -14,7 +20,11 @@ export default function RotatingWord({ words, interval = 2200 }: { words: string
   return (
     <span className="relative inline-grid overflow-hidden align-bottom">
       {words.map((w) => (
-        <span key={w} className="invisible col-start-1 row-start-1 font-extrabold" aria-hidden>
+        <span
+          key={w}
+          className="invisible col-start-1 row-start-1 font-extrabold"
+          aria-hidden
+        >
           {w}
         </span>
       ))}
@@ -33,4 +43,6 @@ export default function RotatingWord({ words, interval = 2200 }: { words: string
       <span className="sr-only">{words.join(", ")}</span>
     </span>
   );
-}
+};
+
+export default RotatingWord;

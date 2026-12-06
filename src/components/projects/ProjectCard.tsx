@@ -1,14 +1,25 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+} from "motion/react";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import type { PointerEvent } from "react";
 import { LuArrowUpRight } from "react-icons/lu";
 import { TYPE_LABEL, type Project } from "@/data/portfolio";
 import ProjectMedia from "./ProjectMedia";
 
-/** Glass project card that tilts toward the cursor, with a soft glare. Flat on touch and reduced motion. */
-export default function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: (id: string) => void }) {
+// Tilt card
+const ProjectCard = ({
+  project: p,
+  onOpen,
+}: {
+  project: Project;
+  onOpen: (id: string) => void;
+}) => {
   const reduce = useReducedMotionSafe();
   const rx = useSpring(0, { stiffness: 250, damping: 22 });
   const ry = useSpring(0, { stiffness: 250, damping: 22 });
@@ -50,7 +61,11 @@ export default function ProjectCard({ project: p, onOpen }: { project: Project; 
         className="absolute inset-0 z-10 rounded-glass"
       />
       <div className="relative aspect-[16/10] overflow-hidden rounded-[15px]">
-        <ProjectMedia project={p} sizes="(max-width: 768px) 100vw, 560px" className="transition-transform duration-700 group-hover:scale-[1.04]" />
+        <ProjectMedia
+          project={p}
+          sizes="(max-width: 768px) 100vw, 560px"
+          className="transition-transform duration-700 group-hover:scale-[1.04]"
+        />
       </div>
       <div className="grid gap-2 px-2.5 pb-2 pt-4">
         <span className="text-[12.5px] font-semibold text-accent">
@@ -59,7 +74,10 @@ export default function ProjectCard({ project: p, onOpen }: { project: Project; 
         </span>
         <h3 className="flex items-center gap-2 text-[21px] font-bold tracking-[-0.02em]">
           {p.name}
-          <LuArrowUpRight className="h-[18px] w-[18px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          <LuArrowUpRight
+            className="h-[18px] w-[18px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            aria-hidden
+          />
         </h3>
         <p className="text-[14.5px] text-muted">{p.summary}</p>
         <div className="mt-1 flex flex-wrap gap-1.5">
@@ -79,4 +97,6 @@ export default function ProjectCard({ project: p, onOpen }: { project: Project; 
       )}
     </motion.article>
   );
-}
+};
+
+export default ProjectCard;
