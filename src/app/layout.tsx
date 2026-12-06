@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
 import type { ReactNode } from "react";
 import AuroraBackground from "@/components/AuroraBackground";
+import CommandPalette from "@/components/CommandPalette";
 import Navbar from "@/components/Navbar";
 import { PROFILE } from "@/data/portfolio";
 import Providers from "./providers";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <AuroraBackground />
           <Navbar />
           {children}
+          <CommandPalette />
         </Providers>
       </body>
     </html>

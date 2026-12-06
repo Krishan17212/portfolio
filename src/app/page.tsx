@@ -1,5 +1,7 @@
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
+import Footer from "@/components/Footer";
 import Hero from "@/components/hero/Hero";
 import HubSpot from "@/components/HubSpot";
 import Projects from "@/components/projects/Projects";
@@ -14,8 +16,8 @@ export default function Home() {
       <HubSpot />
       <Experience />
       <Stack />
-      {/* Contact arrives in phase 5. */}
-      <section id="contact" className="min-h-[40vh]" />
+      <Contact />
+      <Footer />
     </main>
   );
 }

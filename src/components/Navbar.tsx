@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LuDownload } from "react-icons/lu";
+import { LuCommand, LuDownload } from "react-icons/lu";
+import { openPalette } from "@/lib/events";
 import { cn } from "@/lib/cn";
 import { NAV, RESUME } from "@/data/portfolio";
 import ThemeToggle from "./ThemeToggle";
@@ -44,6 +45,16 @@ export default function Navbar() {
         ))}
       </nav>
       <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
+        <button
+          type="button"
+          onClick={openPalette}
+          aria-label="Open command palette"
+          title="Command palette (⌘K)"
+          className="hidden h-10 items-center gap-1 rounded-full px-2.5 text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:flex"
+        >
+          <LuCommand className="h-4 w-4" aria-hidden />
+          <kbd className="font-mono text-xs">K</kbd>
+        </button>
         <ThemeToggle />
         <a
           className="btn-primary !py-2.5"

@@ -10,3 +10,14 @@ export function onOpenProject(fn: (id: string) => void) {
   window.addEventListener(OPEN_PROJECT, handler);
   return () => window.removeEventListener(OPEN_PROJECT, handler);
 }
+
+const OPEN_PALETTE = "portfolio:open-palette";
+
+export function openPalette() {
+  window.dispatchEvent(new Event(OPEN_PALETTE));
+}
+
+export function onOpenPalette(fn: () => void) {
+  window.addEventListener(OPEN_PALETTE, fn);
+  return () => window.removeEventListener(OPEN_PALETTE, fn);
+}
