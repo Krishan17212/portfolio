@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { LuCommand, LuDownload } from "react-icons/lu";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { LuCommand, LuDownload, LuMenu, LuX } from "react-icons/lu";
 import { openPalette } from "@/lib/events";
 import { cn } from "@/lib/cn";
 import { NAV, RESUME } from "@/data/portfolio";
@@ -9,6 +10,8 @@ import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [active, setActive] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
 
   // Active link on scroll
   useEffect(() => {
@@ -24,8 +27,27 @@ const Navbar = () => {
     return () => io.disconnect();
   }, []);
 
+  // Close menu on escape or outside click
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) =>
+      e.key === "Escape" && setMenuOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (!header.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="glass sticky top-3 z-40 mx-auto mt-3 flex w-[calc(100%-24px)] max-w-site items-center gap-4 !rounded-full py-2 pl-4 pr-2">
+    <header
+      ref={header}
+      className="glass sticky top-3 z-40 mx-auto mt-3 flex w-[calc(100%-24px)] max-w-site items-center gap-4 !rounded-full py-2 pl-4 pr-2"
+    >
       <a
         href="#top"
         className="flex items-center gap-2.5 font-bold"
@@ -75,7 +97,53 @@ const Navbar = () => {
           <LuDownload className="h-4 w-4" aria-hidden />
           {RESUME.label}
         </a>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          className="grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg lg:hidden"
+        >
+          {menuOpen ? (
+            <LuX className="h-[18px] w-[18px]" aria-hidden />
+          ) : (
+            <LuMenu className="h-[18px] w-[18px]" aria-hidden />
+          )}
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Sections"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="glass absolute inset-x-0 top-full mt-2 flex flex-col gap-0.5 bg-bg p-2 lg:hidden"
+          >
+            {NAV.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                aria-current={active === id ? "true" : undefined}
+                className={cn(
+                  "rounded-2xl px-4 py-3 text-[15px] transition-colors",
+                  active === id
+                    ? "bg-surface-2 text-fg"
+                    : "text-muted hover:bg-surface-2 hover:text-fg",
+                )}
+              >
+                {label}
+              </a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
