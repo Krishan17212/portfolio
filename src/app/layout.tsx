@@ -53,6 +53,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={sora.variable} suppressHydrationWarning>
       <body>
         <Providers>
+          {/* Skip link, shows on keyboard focus */}
+          <a
+            href="#top"
+            className="btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-2.5"
+          >
+            Skip to content
+          </a>
           <AuroraBackground />
           <Navbar />
           {children}

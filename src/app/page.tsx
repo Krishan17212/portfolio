@@ -9,7 +9,11 @@ import Stack from "@/components/Stack";
 
 export default function Home() {
   return (
-    <main id="top" className="mx-auto max-w-site px-4 sm:px-6">
+    <main
+      id="top"
+      tabIndex={-1}
+      className="mx-auto max-w-site px-4 outline-none sm:px-6"
+    >
       <Hero />
       <About />
       <Projects />
