@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import AuroraBackground from "@/components/AuroraBackground";
 import CommandPalette from "@/components/CommandPalette";
 import Navbar from "@/components/Navbar";
+import ScrollProgress from "@/components/ScrollProgress";
 import { PROFILE } from "@/data/portfolio";
 import Providers from "./providers";
 import "./globals.css";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Skip to content
           </a>
           <AuroraBackground />
+          <ScrollProgress />
           <Navbar />
           {children}
           <CommandPalette />
