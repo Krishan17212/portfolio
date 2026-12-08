@@ -284,6 +284,21 @@ export const MORE_REPOS = [
     desc: "Backend with Express, Prisma and PostgreSQL",
     lang: "JavaScript",
   },
+  {
+    repo: "file-explorer",
+    desc: "VS Code style file explorer with nested folders in React",
+    lang: "JavaScript",
+  },
+  {
+    repo: "dsa-journey",
+    desc: "LeetCode solutions in JavaScript, one problem at a time",
+    lang: "JavaScript",
+  },
+  {
+    repo: "todo-app-firebase",
+    desc: "Todo app in React with a Firebase backend",
+    lang: "JavaScript",
+  },
 ];
 
 export const HUBSPOT = [
