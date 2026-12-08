@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
 import type { ReactNode } from "react";
 import AuroraBackground from "@/components/AuroraBackground";
+import BackToTop from "@/components/BackToTop";
 import CommandPalette from "@/components/CommandPalette";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ScrollProgress />
           <Navbar />
           {children}
+          <BackToTop />
           <CommandPalette />
         </Providers>
       </body>
