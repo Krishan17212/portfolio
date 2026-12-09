@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import AuroraBackground from "@/components/AuroraBackground";
 import BackToTop from "@/components/BackToTop";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <BackToTop />
           <CommandPalette />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
