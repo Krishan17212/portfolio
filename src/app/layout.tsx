@@ -6,7 +6,7 @@ import BackToTop from "@/components/BackToTop";
 import CommandPalette from "@/components/CommandPalette";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
-import { PROFILE } from "@/data/portfolio";
+import { LINKS, PROFILE } from "@/data/portfolio";
 import Providers from "./providers";
 import "./globals.css";
 
@@ -43,6 +43,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
+// Person schema so search engines know who the site is about
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  jobTitle: PROFILE.role,
+  url: PROFILE.siteUrl,
+  sameAs: [LINKS.github, LINKS.linkedin],
+  knowsAbout: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "HubSpot CMS"],
+  worksFor: { "@type": "Organization", name: "OneMetric" },
+};
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f4f2ff" },
@@ -54,6 +66,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={sora.variable} suppressHydrationWarning>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <Providers>
           {/* Skip link, shows on keyboard focus */}
           <a
