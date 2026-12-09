@@ -64,7 +64,7 @@ export const NAV = [
 export const STATS = [
   { value: 5, suffix: "+", label: "years building for the web" },
   { value: 3, suffix: "", label: "client sites I shipped, still live" },
-  { value: 11, suffix: "", label: "public repos on GitHub" },
+  { value: 11, suffix: "", label: "public repos on GitHub", live: true },
 ];
 
 // About section (from LinkedIn)

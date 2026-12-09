@@ -33,7 +33,7 @@ const CountUp = ({ value, suffix }: { value: number; suffix: string }) => {
   );
 };
 
-const Stats = () => {
+const Stats = ({ repoCount }: { repoCount: number | null }) => {
   return (
     <motion.div
       variants={stagger}
@@ -41,18 +41,22 @@ const Stats = () => {
       animate="show"
       className="mt-2 grid w-full max-w-[760px] grid-cols-3 gap-2 sm:gap-3.5"
     >
-      {STATS.map((s) => (
-        <motion.div
-          key={s.label}
-          variants={reveal}
-          className="glass p-3 text-left sm:px-5 sm:py-[18px]"
-        >
-          <CountUp value={s.value} suffix={s.suffix} />
-          <span className="mt-0.5 block text-xs leading-snug text-muted sm:text-[13px]">
-            {s.label}
-          </span>
-        </motion.div>
-      ))}
+      {STATS.map((s) => {
+        // Live repo count, falls back to the number in the data file
+        const value = s.live && repoCount ? repoCount : s.value;
+        return (
+          <motion.div
+            key={s.label}
+            variants={reveal}
+            className="glass p-3 text-left sm:px-5 sm:py-[18px]"
+          >
+            <CountUp value={value} suffix={s.suffix} />
+            <span className="mt-0.5 block text-xs leading-snug text-muted sm:text-[13px]">
+              {s.label}
+            </span>
+          </motion.div>
+        );
+      })}
     </motion.div>
   );
 };

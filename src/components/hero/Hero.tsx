@@ -8,7 +8,7 @@ import HeroShot from "./HeroShot";
 import RotatingWord from "./RotatingWord";
 import Stats from "./Stats";
 
-const Hero = () => {
+const Hero = ({ repoCount }: { repoCount: number | null }) => {
   return (
     <section
       aria-label="Introduction"
@@ -61,7 +61,7 @@ const Hero = () => {
         </motion.div>
       </motion.div>
       <div className="mt-[22px] flex w-full flex-col items-center">
-        <Stats />
+        <Stats repoCount={repoCount} />
         <HeroShot />
       </div>
     </section>
