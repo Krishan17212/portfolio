@@ -27,6 +27,20 @@ const Projects = () => {
 
   useEffect(() => onOpenProject(setOpenId), []);
 
+  // Deep link: /#work/weatherlens opens that project
+  useEffect(() => {
+    const openFromHash = () => {
+      const [section, id] = window.location.hash.slice(1).split("/");
+      if (section !== "work" || !id) return;
+      if (!PROJECTS.some((p) => p.id === id)) return;
+      document.getElementById("work")?.scrollIntoView();
+      setOpenId(id);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
   return (
     <Section
       id="work"
