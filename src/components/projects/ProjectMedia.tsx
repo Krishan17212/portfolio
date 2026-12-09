@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
+import { BLUR } from "@/data/blur";
 import type { Project } from "@/data/portfolio";
 
 const ProjectMedia = ({
@@ -35,6 +36,9 @@ const ProjectMedia = ({
     );
   }
   const img = "h-full w-full object-cover object-top";
+  // Blurred preview while the screenshot loads
+  const blur = (src: string) =>
+    BLUR[src] ? { placeholder: "blur" as const, blurDataURL: BLUR[src] } : {};
   return (
     <>
       <Image
@@ -42,6 +46,7 @@ const ProjectMedia = ({
         alt={`${p.name} screenshot`}
         fill
         sizes={sizes}
+        {...blur(p.image)}
         className={cn(img, p.imageDark && "dark:hidden", className)}
       />
       {p.imageDark && (
@@ -50,6 +55,7 @@ const ProjectMedia = ({
           alt={`${p.name} screenshot`}
           fill
           sizes={sizes}
+          {...blur(p.imageDark)}
           className={cn(img, "hidden dark:block", className)}
         />
       )}
