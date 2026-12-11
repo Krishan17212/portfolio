@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Project screenshots live on UploadThing
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.ufs.sh", pathname: "/f/**" }],
+  },
   // The old multi-page site had these routes; keep links to them working.
   async redirects() {
     return [

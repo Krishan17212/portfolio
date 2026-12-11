@@ -131,8 +131,8 @@ export const PROJECTS: Project[] = [
     name: "WeatherLens",
     type: "frontend",
     year: 2026,
-    image: "/projects/weatherlens.jpg",
-    imageDark: "/projects/weatherlens-dark.jpg",
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4A0XNzTeaZudaEvpcI8WbntHk4o6YV5rKGL1wM",
+    imageDark: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AnTajLJuBE2QrqiMKly4APNpIxZRegU5buVG8",
     featured: true,
     summary:
       "A weather app whose whole sky reacts to the conditions, with hourly and rain charts and smart city search.",
@@ -177,7 +177,7 @@ export const PROJECTS: Project[] = [
     name: "Harrison Clarke",
     type: "client",
     year: 2023,
-    image: "/projects/harrison.jpg",
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AaTPDYGbdgIhor37Oy0SULE9tFfxXu6NvzVCD",
     summary:
       "Marketing site for a staffing and recruiting firm in cloud, cybersecurity, data and AI. I worked on it for 8–10 months.",
     built: [
@@ -194,7 +194,7 @@ export const PROJECTS: Project[] = [
     name: "SciShield",
     type: "client",
     year: 2023,
-    image: "/projects/scishield.jpg",
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AujSH7BE0naNcb8GlvgdUTZioXKwOxsFR914y",
     summary:
       "A Prodigitas client: pages arrived continuously as Figma designs, and I built, tested and shipped each one.",
     built: [
@@ -208,16 +208,17 @@ export const PROJECTS: Project[] = [
   {
     id: "filmflow",
     name: "FilmFlow",
-    type: "frontend",
-    year: 2024,
-    image: "/projects/filmflow.jpg",
-    summary: "Find movies and TV shows, and see what's trending and popular.",
+    type: "fullstack",
+    year: 2026,
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4APOsuVW3Rh2tbs05IXzTf9MgdO7Uy8oHqCuwB",
+    summary:
+      "Browse movies and TV, see where they stream in India, and keep your own library with likes, lists and comments.",
     built: [
-      "Search across movies and TV",
-      "Trending lists with a day/week toggle",
-      "App state with Redux Toolkit",
+      "Accounts with likes, watchlist, ratings and lists",
+      "Comments with replies and an admin dashboard",
+      "Where to watch in India, from TMDB",
     ],
-    stack: ["React", "Redux Toolkit", "SCSS", "TMDB API"],
+    stack: ["Next.js", "TypeScript", "Clerk", "Prisma", "Neon", "TMDB API"],
     live: "https://filmflow-rho.vercel.app/",
     code: "https://github.com/Krishan17212/filmflow",
   },
@@ -226,7 +227,7 @@ export const PROJECTS: Project[] = [
     name: "Dare to be Different",
     type: "client",
     year: 2022,
-    image: "/projects/dtbd.jpg",
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4Ae2BMQP6wRKvtqp0LyY61iWFgJ9VuBhjacCN7",
     summary:
       "Built from scratch on a HubSpot theme boilerplate, from Adobe XD designs to a responsive site.",
     built: [
@@ -242,7 +243,7 @@ export const PROJECTS: Project[] = [
     name: "Metaverse",
     type: "frontend",
     year: 2024,
-    image: "/projects/metaverse.jpg",
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AdIdlhQSPDzGWsCaIUfpNSwj50x7BOvTXRJkF",
     summary: "A fully responsive, animated landing page.",
     built: [
       "Scroll and entrance animations with Framer Motion",
