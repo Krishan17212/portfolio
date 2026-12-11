@@ -49,8 +49,8 @@ export const LINKS = {
 // Add public/resume.pdf and set this to "/resume.pdf"
 export const RESUME_PDF: string | null = null;
 export const RESUME = RESUME_PDF
-  ? { href: RESUME_PDF, label: "Résumé", download: true }
-  : { href: LINKS.linkedin, label: "Résumé", download: false };
+  ? { href: RESUME_PDF, label: "Resume", download: true }
+  : { href: LINKS.linkedin, label: "Resume", download: false };
 
 export const NAV = [
   { id: "about", label: "About" },

@@ -51,7 +51,7 @@ const CommandPalette = () => {
       })),
       {
         group: "Links",
-        label: "Résumé",
+        label: "Resume",
         run: () =>
           RESUME.download ? window.open(RESUME.href) : openUrl(RESUME.href),
       },

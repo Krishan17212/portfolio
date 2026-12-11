@@ -44,4 +44,4 @@ The template receives `user_name`, `user_email` and `user_message`.
 
 ## Editing content
 
-All text, projects, experience and skills live in [`src/data/portfolio.ts`](src/data/portfolio.ts). Project screenshots go in `public/projects/`. To offer a résumé download, add `public/resume.pdf` and set `RESUME_PDF = "/resume.pdf"` in the data file.
+All text, projects, experience and skills live in [`src/data/portfolio.ts`](src/data/portfolio.ts). Project screenshots are hosted on UploadThing (the image URLs are in the data file). To offer a resume download, add `public/resume.pdf` and set `RESUME_PDF = "/resume.pdf"` in the data file.
