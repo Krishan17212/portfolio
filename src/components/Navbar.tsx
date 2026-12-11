@@ -90,9 +90,8 @@ const Navbar = () => {
         <a
           className="btn-primary !py-2.5"
           href={RESUME.href}
-          {...(RESUME.download
-            ? { download: true }
-            : { target: "_blank", rel: "noopener noreferrer" })}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <LuDownload className="h-4 w-4" aria-hidden />
           {RESUME.label}

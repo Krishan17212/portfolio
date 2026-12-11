@@ -46,8 +46,9 @@ export const LINKS = {
   instagram: "https://www.instagram.com/kkprabhakar1008/",
 };
 
-// Add public/resume.pdf and set this to "/resume.pdf"
-export const RESUME_PDF: string | null = null;
+// Resume PDF hosted on UploadThing, set to null to link LinkedIn instead
+export const RESUME_PDF: string | null =
+  "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AnLCKXIouBE2QrqiMKly4APNpIxZRegU5buVG";
 export const RESUME = RESUME_PDF
   ? { href: RESUME_PDF, label: "Resume", download: true }
   : { href: LINKS.linkedin, label: "Resume", download: false };
