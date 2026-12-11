@@ -52,7 +52,7 @@ const ProjectCard = ({
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       onPointerMove={move}
       onPointerLeave={leave}
-      className="group glass relative cursor-pointer p-2.5"
+      className="group glass relative flex cursor-pointer flex-col p-2.5"
     >
       <button
         type="button"
@@ -63,24 +63,24 @@ const ProjectCard = ({
       <div className="relative aspect-[16/10] overflow-hidden rounded-[15px]">
         <ProjectMedia
           project={p}
-          sizes="(max-width: 768px) 100vw, 560px"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
           className="transition-transform duration-700 group-hover:scale-[1.04]"
         />
       </div>
-      <div className="grid gap-2 px-2.5 pb-2 pt-4">
+      <div className="flex flex-1 flex-col gap-2 px-2.5 pb-2 pt-4">
         <span className="text-[12.5px] font-semibold text-accent">
           {TYPE_LABEL[p.type]}
           {p.status ? ` · ${p.status}` : ""} · {p.year}
         </span>
-        <h3 className="flex items-center gap-2 text-[21px] font-bold tracking-[-0.02em]">
+        <h3 className="flex items-center gap-2 text-[19px] font-bold tracking-[-0.02em]">
           {p.name}
           <LuArrowUpRight
             className="h-[18px] w-[18px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             aria-hidden
           />
         </h3>
-        <p className="text-[14.5px] text-muted">{p.summary}</p>
-        <div className="mt-1 flex flex-wrap gap-1.5">
+        <p className="line-clamp-3 text-[14px] text-muted">{p.summary}</p>
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
           {p.stack.slice(0, 4).map((t) => (
             <span key={t} className="chip">
               {t}

@@ -56,7 +56,7 @@ const Projects = () => {
         <FilterBar value={filter} onChange={setFilter} />
       </motion.div>
 
-      <motion.div layout className="grid gap-[18px] md:grid-cols-2">
+      <motion.div layout className="projects_grid grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((p) => (
             <ProjectCard key={p.id} project={p} onOpen={setOpenId} />
