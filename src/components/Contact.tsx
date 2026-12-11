@@ -101,8 +101,27 @@ const Contact = () => {
     if (honeypot) return setSuccess(true);
     if (Date.now() - lastSent.current < COOLDOWN_MS) return setSuccess(true);
     setLoading(true);
+    const name = values.user_name.trim();
+    const email = values.user_email.trim();
+    const message = values.user_message.trim();
+
+    // Save to the database first, so the message is kept even if the email fails
+    let savedId = "";
     try {
-      const name = values.user_name.trim();
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      const data = await res.json();
+      if (data.success) savedId = data.id;
+    } catch (err) {
+      console.error(err);
+    }
+
+    // Email it through Web3Forms
+    let emailed = false;
+    try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -114,18 +133,31 @@ const Contact = () => {
           subject: `New message from ${name} (portfolio)`,
           from_name: "Portfolio contact form",
           name,
-          email: values.user_email.trim(),
-          message: values.user_message.trim(),
+          email,
+          message,
         }),
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
+      emailed = true;
+    } catch (err) {
+      console.error(err);
+    }
+
+    if (savedId && emailed) {
+      fetch("/api/contact", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: savedId }),
+      }).catch(() => {});
+    }
+
+    if (savedId || emailed) {
       lastSent.current = Date.now();
       setValues(EMPTY);
       setTouched({});
       setSuccess(true);
-    } catch (err) {
-      console.error(err);
+    } else {
       setError(true);
     }
     setLoading(false);
