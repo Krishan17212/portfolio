@@ -396,11 +396,6 @@ export const MORE_REPOS = [
     lang: "JavaScript",
   },
   {
-    repo: "dsa-journey",
-    desc: "LeetCode solutions in JavaScript, one problem at a time",
-    lang: "JavaScript",
-  },
-  {
     repo: "todo-app-firebase",
     desc: "Todo app in React with a Firebase backend",
     lang: "JavaScript",
