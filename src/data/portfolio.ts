@@ -133,7 +133,6 @@ export const PROJECTS: Project[] = [
     year: 2026,
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4A0XNzTeaZudaEvpcI8WbntHk4o6YV5rKGL1wM",
     imageDark: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AnTajLJuBE2QrqiMKly4APNpIxZRegU5buVG8",
-    featured: true,
     summary:
       "A weather app whose whole sky reacts to the conditions, with hourly and rain charts and smart city search.",
     built: [
@@ -211,6 +210,7 @@ export const PROJECTS: Project[] = [
     type: "fullstack",
     year: 2026,
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4APOsuVW3Rh2tbs05IXzTf9MgdO7Uy8oHqCuwB",
+    featured: true,
     summary:
       "Browse movies and TV, see where they stream in India, and keep your own library with likes, lists and comments.",
     built: [

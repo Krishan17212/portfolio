@@ -37,7 +37,7 @@ const HeroShot = () => {
             height={900}
             priority
             sizes="(max-width: 1100px) 100vw, 1040px"
-            className="rounded-[20px] dark:hidden"
+            className={`rounded-[20px] ${p.imageDark ? "dark:hidden" : ""}`}
           />
         )}
         {p.imageDark && (
