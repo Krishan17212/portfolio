@@ -6,6 +6,8 @@ export interface Project {
   id: string;
   name: string;
   type: ProjectType;
+  // Extra filters it also shows under
+  alsoIn?: ProjectType[];
   year: number;
   // null shows a placeholder
   image: string | null;
@@ -182,6 +184,7 @@ export const PROJECTS: Project[] = [
     id: "flagship",
     name: "Flagship Publishing",
     type: "client",
+    alsoIn: ["fullstack"],
     year: 2026,
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AJMMCOBsNjOxavsVh4SIkW1r7oiCqHuA5z82n",
     imageNote: "Illustration · sample data",
@@ -237,6 +240,7 @@ export const PROJECTS: Project[] = [
     id: "birdcreek",
     name: "Birdcreek Crew Scheduler",
     type: "client",
+    alsoIn: ["fullstack"],
     year: 2025,
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AXFfZENQ7HCeqVizhswQu1Zm02MIcOpaGRAoE",
     imageNote: "Illustration · sample data",

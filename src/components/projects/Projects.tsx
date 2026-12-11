@@ -20,7 +20,11 @@ const Projects = () => {
   const [filter, setFilter] = useState<Filter>("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const shown = useMemo(
-    () => PROJECTS.filter((p) => filter === "all" || p.type === filter),
+    () =>
+      PROJECTS.filter(
+        (p) =>
+          filter === "all" || p.type === filter || p.alsoIn?.includes(filter),
+      ),
     [filter],
   );
   const close = useCallback(() => setOpenId(null), []);
@@ -56,7 +60,10 @@ const Projects = () => {
         <FilterBar value={filter} onChange={setFilter} />
       </motion.div>
 
-      <motion.div layout className="projects_grid grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+      <motion.div
+        layout
+        className="projects_grid grid gap-[18px] md:grid-cols-2 lg:grid-cols-3"
+      >
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((p) => (
             <ProjectCard key={p.id} project={p} onOpen={setOpenId} />
