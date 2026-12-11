@@ -13,6 +13,11 @@ export interface Project {
   featured?: boolean;
   status?: string;
   summary: string;
+  // Popup details
+  tagline?: string;
+  facts?: { label: string; value: string }[];
+  about?: string[];
+  story?: { title: string; text: string };
   built: string[];
   stack: string[];
   live: string | null;
@@ -135,6 +140,21 @@ export const PROJECTS: Project[] = [
     imageDark: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AnTajLJuBE2QrqiMKly4APNpIxZRegU5buVG8",
     summary:
       "A weather app whose whole sky reacts to the conditions, with hourly and rain charts and smart city search.",
+    tagline: "The sky on screen changes with the sky outside.",
+    facts: [
+      { label: "Scenes", value: "7 animated skies" },
+      { label: "Charts", value: "Hourly + rain" },
+      { label: "Theme", value: "Follows the weather" },
+    ],
+    about: [
+      "WeatherLens started as a small weather app I made in 2024 and I rebuilt it from scratch in TypeScript. Search any city (or use your location) and the whole page turns into that city's sky: sunny, cloudy, rain, snow, storm, fog or a clear night, with drifting clouds, falling rain and twinkling stars.",
+      "Below the sky you get the current conditions, an hourly temperature curve, a rain chart for the next five days, wind, humidity, visibility, pressure and a sunrise to sunset arc. Times are shown in the city's own timezone, so Tokyo at night looks like night even when it's noon in Delhi.",
+      "The theme can follow the weather on its own: bright for a sunny afternoon, dark for a night sky. Or you pick light or dark yourself.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Making a canvas full of rain drops and a Motion animated sky feel smooth on a phone. The particles run on one canvas, the charts are lazy loaded so the first paint is fast, and everything calms down for people who turn on reduced motion.",
+    },
     built: [
       "Animated skies for 7 conditions (Motion + canvas particles)",
       "Hourly temperature and 5-day rain charts with Recharts, lazy-loaded",
@@ -161,6 +181,20 @@ export const PROJECTS: Project[] = [
     status: "In progress",
     summary:
       "An events platform: sign in, create events with images, browse them and buy tickets.",
+    tagline: "Find an event, book a seat, show a QR code at the door.",
+    facts: [
+      { label: "Payments", value: "Stripe checkout" },
+      { label: "Tickets", value: "QR codes" },
+      { label: "Status", value: "Being rebuilt" },
+    ],
+    about: [
+      "Evento is an events platform with two sides. Guests browse events, filter by category, date and price, buy tickets with Stripe and get a QR ticket. Hosts create events with a cover image, ticket types and a schedule, then sell tickets from the same app.",
+      "The first version used MongoDB and a Clerk webhook. I'm rebuilding it on Next.js 16, Neon Postgres and Prisma with promo codes, refunds, an organizer dashboard with sales charts, CSV export of orders and door check-in with the phone camera. The new version goes live once it's done.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Keeping orders correct when payment happens on Stripe's side. The order is only marked paid once Stripe confirms it, free tickets skip Stripe completely, and a refund puts the seat back on sale.",
+    },
     built: [
       "Clerk auth with a webhook that syncs users to MongoDB",
       "Server actions for events, categories and orders",
@@ -179,6 +213,20 @@ export const PROJECTS: Project[] = [
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AaTPDYGbdgIhor37Oy0SULE9tFfxXu6NvzVCD",
     summary:
       "Marketing site for a staffing and recruiting firm in cloud, cybersecurity, data and AI. I worked on it for 8–10 months.",
+    tagline: "A recruiting firm's site, kept growing for most of a year.",
+    facts: [
+      { label: "Time on it", value: "8\u201310 months" },
+      { label: "Data", value: "HubDB tables" },
+      { label: "Status", value: "In production" },
+    ],
+    about: [
+      "Harrison Clarke places people in cloud, cybersecurity, data and AI roles. I worked on their marketing site for 8–10 months, building new pages and sections as the business needed them.",
+      "Much of the content comes from HubDB, HubSpot's database tables, so the team can add or change entries without touching code. I also added Lottie animations and connected outside APIs, and made every page work on phones, tablets and desktops.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Building pages that the marketing team could keep updating on their own. Content lives in HubDB and in reusable modules, so new entries show up on the site without a developer.",
+    },
     built: [
       "Dynamic pages powered by HubDB",
       "Lottie animations and external API integrations",
@@ -196,6 +244,20 @@ export const PROJECTS: Project[] = [
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AujSH7BE0naNcb8GlvgdUTZioXKwOxsFR914y",
     summary:
       "A Prodigitas client: pages arrived continuously as Figma designs, and I built, tested and shipped each one.",
+    tagline: "Figma in, tested pages out, again and again.",
+    facts: [
+      { label: "Client", value: "Via Prodigitas" },
+      { label: "Process", value: "Design \u2192 build \u2192 QA" },
+      { label: "Status", value: "In production" },
+    ],
+    about: [
+      "SciShield was a client of Prodigitas. New pages kept coming in as Figma designs, and my job was to turn each one into a working HubSpot page, test it and ship it.",
+      "I built reusable HubL modules backed by HubDB, so later pages could reuse what earlier pages already had. That made each new design faster to build than the last.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Keeping a steady pace while designs kept arriving. Reusable modules meant most new pages were mostly putting existing parts together, so the time went into the new parts and the testing.",
+    },
     built: [
       "A continuous design → build → QA cycle",
       "Reusable HubL modules backed by HubDB",
@@ -213,6 +275,21 @@ export const PROJECTS: Project[] = [
     featured: true,
     summary:
       "Browse movies and TV, see where they stream in India, and keep your own library with likes, lists and comments.",
+    tagline: "Your own movie corner: watch where it streams, save it, talk about it.",
+    facts: [
+      { label: "Accounts", value: "Clerk login" },
+      { label: "Data", value: "Neon + Prisma" },
+      { label: "Admin", value: "Live dashboard" },
+    ],
+    about: [
+      "FilmFlow started in 2023 as a React app for browsing movies. I rebuilt it from scratch on Next.js 16 so it's now a real product: you sign in, and everything you do is saved to your account.",
+      "Browse trending titles, explore by genre, year, language and streaming service, and open any movie or show to see the cast, trailer and where it streams in India. Like titles, keep a watchlist, mark what you've watched with a rating and a note, make public or private lists, and talk about it in the comments (spoilers stay blurred until you tap).",
+      "Your profile shows hours watched, average rating and top genres. As the admin I get a dashboard with total and active users, signups and activity charts, the most liked titles, a users table and a queue for hiding or deleting comments.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Doing it all on free plans. The TMDB key only lives on the server and responses are cached, and since Clerk webhooks need a paid plan, users are saved on their first visit and kept in sync when the admin opens the users page.",
+    },
     built: [
       "Accounts with likes, watchlist, ratings and lists",
       "Comments with replies and an admin dashboard",
@@ -230,6 +307,20 @@ export const PROJECTS: Project[] = [
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4Ae2BMQP6wRKvtqp0LyY61iWFgJ9VuBhjacCN7",
     summary:
       "Built from scratch on a HubSpot theme boilerplate, from Adobe XD designs to a responsive site.",
+    tagline: "From Adobe XD files to a full HubSpot theme.",
+    facts: [
+      { label: "Built", value: "From scratch" },
+      { label: "Design", value: "Adobe XD" },
+      { label: "Status", value: "In production" },
+    ],
+    about: [
+      "Dare to be Different is an outdoor brand site. I built it from scratch on a HubSpot theme boilerplate, starting from the Adobe XD designs.",
+      "Every page was made responsive across phones, tablets and desktops, with HubL templates and HubDB where the content needed to be easy to update.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Turning static XD artboards into a theme that still looks right on screen sizes the designs never showed.",
+    },
     built: [
       "A theme built from a boilerplate",
       "Adobe XD → responsive, multi-device pages",
@@ -245,6 +336,20 @@ export const PROJECTS: Project[] = [
     year: 2024,
     image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AdIdlhQSPDzGWsCaIUfpNSwj50x7BOvTXRJkF",
     summary: "A fully responsive, animated landing page.",
+    tagline: "A landing page where everything moves as you scroll.",
+    facts: [
+      { label: "Motion", value: "Framer Motion" },
+      { label: "Layout", value: "Fully responsive" },
+      { label: "Type", value: "Landing page" },
+    ],
+    about: [
+      "Metaverse is an animated landing page I built to practise motion design on the web. Sections slide, fade and stagger in as you scroll, with text and images arriving in sequence.",
+      "It's built with Next.js and Tailwind, and the layout adapts from large desktops down to small phones.",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Keeping a lot of animation from feeling busy. Each section gets one main movement and the timings are staggered so things arrive one after another.",
+    },
     built: [
       "Scroll and entrance animations with Framer Motion",
       "Responsive layout in Tailwind",

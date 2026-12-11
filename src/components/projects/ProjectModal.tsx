@@ -99,8 +99,54 @@ const ProjectModal = ({
                   {TYPE_LABEL[p.type]} · {p.year}
                   {p.status ? ` · ${p.status}` : ""}
                 </p>
-                <p className="mt-3.5">{p.summary}</p>
-                <h3 className="mb-2.5 mt-5 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                {p.tagline && (
+                  <p className="mt-3 text-[19px] font-semibold leading-snug tracking-[-0.01em] text-accent">
+                    {p.tagline}
+                  </p>
+                )}
+
+                {/* Quick facts */}
+                {p.facts && (
+                  <dl className="project_facts mt-5 grid grid-cols-3 gap-2">
+                    {p.facts.map((item) => (
+                      <div
+                        key={item.label}
+                        className="rounded-2xl border border-line bg-surface-2 px-3 py-2.5"
+                      >
+                        <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                          {item.label}
+                        </dt>
+                        <dd className="mt-0.5 text-[14px] font-semibold leading-snug">
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                {/* About */}
+                <h3 className="mb-2.5 mt-6 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                  About the project
+                </h3>
+                <div className="grid gap-3 text-[15.5px] leading-relaxed">
+                  {(p.about ?? [p.summary]).map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
+
+                {/* Tricky part */}
+                {p.story && (
+                  <div className="project_story mt-6 rounded-2xl border-l-[3px] border-accent bg-surface-2 px-4 py-3.5">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+                      {p.story.title}
+                    </h3>
+                    <p className="mt-1.5 text-[15px] leading-relaxed">
+                      {p.story.text}
+                    </p>
+                  </div>
+                )}
+
+                <h3 className="mb-2.5 mt-6 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
                   What I built
                 </h3>
                 <ul className="ml-[18px] grid list-disc gap-1.5 text-[15px]">
@@ -109,7 +155,7 @@ const ProjectModal = ({
                   ))}
                 </ul>
               </div>
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-2.5 md:sticky md:top-5 md:self-start">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
                   Stack
                 </h3>
