@@ -48,7 +48,7 @@ export const LINKS = {
 
 // Resume PDF hosted on UploadThing, set to null to link LinkedIn instead
 export const RESUME_PDF: string | null =
-  "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AnLCKXIouBE2QrqiMKly4APNpIxZRegU5buVG";
+  "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4A15Eq7jt2KwXYzJcvAekdjRqPH8uSy1l0tLhW";
 export const RESUME = RESUME_PDF
   ? { href: RESUME_PDF, label: "Resume", download: true }
   : { href: LINKS.linkedin, label: "Resume", download: false };
