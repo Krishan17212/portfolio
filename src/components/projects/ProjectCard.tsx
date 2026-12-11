@@ -70,6 +70,7 @@ const ProjectCard = ({
       <div className="flex flex-1 flex-col gap-2 px-2.5 pb-2 pt-4">
         <span className="text-[12.5px] font-semibold text-accent">
           {TYPE_LABEL[p.type]}
+          {p.caseStudy ? " · Case study" : ""}
           {p.status ? ` · ${p.status}` : ""} · {p.year}
         </span>
         <h3 className="flex items-center gap-2 text-[19px] font-bold tracking-[-0.02em]">

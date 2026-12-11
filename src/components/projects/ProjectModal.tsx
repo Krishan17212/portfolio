@@ -2,7 +2,13 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
-import { LuArrowUpRight, LuGithub, LuX } from "react-icons/lu";
+import {
+  LuArrowUpRight,
+  LuGithub,
+  LuLock,
+  LuMessageCircle,
+  LuX,
+} from "react-icons/lu";
 import { TYPE_LABEL, type Project } from "@/data/portfolio";
 import ProjectMedia from "./ProjectMedia";
 
@@ -107,7 +113,7 @@ const ProjectModal = ({
 
                 {/* Quick facts */}
                 {p.facts && (
-                  <dl className="project_facts mt-5 grid grid-cols-3 gap-2">
+                  <dl className="project_facts mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {p.facts.map((item) => (
                       <div
                         key={item.label}
@@ -133,6 +139,32 @@ const ProjectModal = ({
                     <p key={text}>{text}</p>
                   ))}
                 </div>
+
+                {/* How it works */}
+                {p.flow && (
+                  <>
+                    <h3 className="mb-3 mt-6 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                      How it works
+                    </h3>
+                    <ol className="project_flow relative grid gap-3">
+                      <span
+                        aria-hidden
+                        className="absolute bottom-4 left-[13px] top-4 w-px bg-line"
+                      />
+                      {p.flow.map((step, index) => (
+                        <li
+                          key={step}
+                          className="relative flex items-center gap-3 text-[15px]"
+                        >
+                          <span className="grid h-[27px] w-[27px] shrink-0 place-items-center rounded-full border border-line bg-surface-2 font-mono text-[12px] font-semibold text-accent">
+                            {index + 1}
+                          </span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
 
                 {/* Tricky part */}
                 {p.story && (
@@ -166,9 +198,11 @@ const ProjectModal = ({
                     </span>
                   ))}
                 </div>
-                <h3 className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
-                  Links
-                </h3>
+                {(p.live || p.code) && (
+                  <h3 className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                    Links
+                  </h3>
+                )}
                 {p.live && (
                   <a
                     href={p.live}
@@ -189,7 +223,30 @@ const ProjectModal = ({
                     <LuGithub className="h-4 w-4" aria-hidden /> Source code
                   </a>
                 )}
-                {!p.code && p.type === "client" && (
+                {/* Private case study */}
+                {p.caseStudy && (
+                  <div className="project_private mt-3 rounded-2xl border border-line bg-surface-2 p-4">
+                    <p className="flex items-center gap-2 text-[14px] font-semibold">
+                      <LuLock className="h-4 w-4 text-accent" aria-hidden />
+                      Private client project
+                    </p>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
+                      The code and the client&apos;s data are private, so
+                      there&apos;s no live link or repo. The image is an
+                      illustration with sample data. I&apos;m happy to walk
+                      you through how it works on a call.
+                    </p>
+                    <a
+                      href="#contact"
+                      onClick={onClose}
+                      className="btn-primary mt-3 w-full justify-center"
+                    >
+                      <LuMessageCircle className="h-4 w-4" aria-hidden /> Ask
+                      for a walkthrough
+                    </a>
+                  </div>
+                )}
+                {!p.code && p.type === "client" && !p.caseStudy && (
                   <p className="text-[13px] text-muted">
                     Client project: the code is private.
                   </p>

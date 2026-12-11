@@ -59,6 +59,11 @@ const ProjectMedia = ({
           className={cn(img, "hidden dark:block", className)}
         />
       )}
+      {p.imageNote && (
+        <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+          {p.imageNote}
+        </span>
+      )}
     </>
   );
 };

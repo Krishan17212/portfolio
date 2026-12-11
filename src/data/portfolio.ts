@@ -18,6 +18,12 @@ export interface Project {
   facts?: { label: string; value: string }[];
   about?: string[];
   story?: { title: string; text: string };
+  // Steps for the "How it works" diagram
+  flow?: string[];
+  // Private client work: no code or live link, shown as a case study
+  caseStudy?: boolean;
+  // Shown on the image when it's not a real screenshot
+  imageNote?: string;
   built: string[];
   stack: string[];
   live: string | null;
@@ -171,6 +177,116 @@ export const PROJECTS: Project[] = [
     ],
     live: "https://weather-app-sigma-virid-45.vercel.app/",
     code: "https://github.com/Krishan17212/weather-app",
+  },
+  {
+    id: "flagship",
+    name: "Flagship Publishing",
+    type: "client",
+    year: 2026,
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AJMMCOBsNjOxavsVh4SIkW1r7oiCqHuA5z82n",
+    imageNote: "Illustration · sample data",
+    caseStudy: true,
+    summary:
+      "One Sanity Studio that runs several magazine websites, each with its own domain, theme, pages, blogs and Shopify shop.",
+    tagline: "One CMS, many magazines, each with its own look.",
+    facts: [
+      { label: "Client", value: "Flagship Publishing" },
+      { label: "My role", value: "Frontend + CMS" },
+      { label: "Team", value: "2 developers" },
+      { label: "Timeline", value: "Dec 2025 \u2013 Feb 2026" },
+      { label: "Page modules", value: "35+" },
+      { label: "Sites", value: "Multi-domain" },
+    ],
+    about: [
+      "Flagship Publishing runs several magazine and travel websites: current issues, reader favourites, activities, real estate, travel guides and blogs. The goal was one platform for all of them: one Sanity Studio where the editors manage every site, and one Next.js app that serves them all.",
+      "When someone opens a magazine's domain, the app looks up that site in Sanity and loads its header, footer, logo, favicon, SEO and theme. Editors pick each site's colours and Google fonts in the studio, and they're applied as CSS variables when the page renders. Adding a new magazine means adding a new site in the studio, not a new codebase.",
+      "Pages are built from more than 35 modules: banners, current issue, galleries, FAQ, team, stats, forms, Shopify product listings and more. Editors stack them in any order and see their changes live on the site before publishing. Each site can also have several blogs, with post pages, a table of contents, share buttons and load more.",
+    ],
+    flow: [
+      "A visitor opens one of the magazine domains",
+      "Next.js finds the site in Sanity by its domain",
+      "Theme, header, footer and SEO load for that site",
+      "The page's modules render in the order editors set",
+      "Products come live from the Shopify Storefront API",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Making every site look like itself from one codebase. The theme is fetched with the page on the server and written into the root layout as CSS variables, so each domain shows its own colours and fonts on the first paint with no flash of a default theme. The same GROQ queries serve every site, filtered by the domain of the request.",
+    },
+    built: [
+      "Next.js app setup and Sanity data fetching with GROQ",
+      "Most of the page modules, as Sanity schemas and React components",
+      "Per-site theme settings: colours and Google fonts as CSS variables",
+      "Blog listing and post pages with table of contents and sharing",
+      "FAQ, collections and contact pages, forms with React Hook Form + Zod",
+      "Responsive header with nested menus",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Sanity",
+      "GROQ",
+      "Tailwind",
+      "Shopify API",
+      "Motion",
+    ],
+    live: null,
+    code: null,
+  },
+  {
+    id: "birdcreek",
+    name: "Birdcreek Crew Scheduler",
+    type: "client",
+    year: 2025,
+    image: "https://q6zujob1xb.ufs.sh/f/K9rJhiG80V4AXFfZENQ7HCeqVizhswQu1Zm02MIcOpaGRAoE",
+    imageNote: "Illustration · sample data",
+    caseStudy: true,
+    summary:
+      "A crew scheduling app for a roofing company, built on HubSpot so jobs, deals and customers live in one place.",
+    tagline: "Roofing jobs planned by crew, saved straight into HubSpot.",
+    facts: [
+      { label: "Client", value: "Birdcreek Roofing" },
+      { label: "My role", value: "Frontend + HubSpot API" },
+      { label: "Team", value: "2 developers" },
+      { label: "Timeline", value: "May \u2013 Jun 2025" },
+      { label: "Replaced", value: "TeamUp" },
+      { label: "Runs in", value: "Web + HubSpot CRM" },
+    ],
+    about: [
+      "Birdcreek Roofing planned their crews in TeamUp, a separate calendar, while their deals and customers lived in HubSpot. They wanted one place for both. We built a scheduler that runs as its own web app and also inside the HubSpot CRM as an embedded view.",
+      "The office sees every crew as a row and every job as a block on a timeline, by day, week or month. Creating or editing a job opens a form with the deal, date, time, duration, location, crew, area, job type, tags and crew instructions. On save, the job is stored in a custom HubSpot object and linked to its deal and contact, so sales and the office see the same data.",
+      "The dropdown options (crews, areas, job types, tags) are read from HubSpot's property settings, so the client can add a new crew or job type in HubSpot and it shows up in the app without a developer. Sign-in uses Firebase, and only people who already exist as HubSpot contacts can sign up.",
+    ],
+    flow: [
+      "Office user signs in with Firebase",
+      "Jobs load from a custom HubSpot object",
+      "Crews and job types come from HubSpot properties",
+      "Saving a job writes it to HubSpot",
+      "The job is linked to its deal and contact",
+    ],
+    story: {
+      title: "The tricky part",
+      text: "Keeping the calendar and HubSpot in step. A save writes the job to HubSpot, creates the links to the deal and contact with the associations API, then updates the Redux store, so the timeline changes at once without reloading every job. All HubSpot calls go through a small proxy server instead of straight from the browser.",
+    },
+    built: [
+      "Firebase sign-in and sign-up, limited to existing HubSpot contacts",
+      "Bryntum Scheduler Pro, with crew rows loaded from HubSpot",
+      "Loading jobs from a custom HubSpot object into Redux",
+      "Create and update job forms (Formik + Yup) that save to HubSpot",
+      "Linking each job to its deal and contact (associations v4)",
+      "Dropdowns that read their options from HubSpot properties",
+    ],
+    stack: [
+      "React",
+      "Redux Toolkit",
+      "HubSpot CRM API",
+      "Bryntum",
+      "Firebase",
+      "Vite",
+      "Tailwind",
+    ],
+    live: null,
+    code: null,
   },
   {
     id: "evento",
