@@ -79,7 +79,7 @@ const ProjectModal = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="relative max-h-[calc(100vh-40px)] w-full max-w-[860px] overflow-auto rounded-[28px] border border-line bg-bg shadow-2xl"
+            className="relative max-h-[calc(100vh-40px)] w-full max-w-[1080px] overflow-auto rounded-[28px] border border-line bg-bg shadow-2xl"
           >
             <button
               data-close
@@ -90,10 +90,10 @@ const ProjectModal = ({
             >
               <LuX className="h-[18px] w-[18px]" />
             </button>
-            <div className="relative aspect-[16/8] overflow-hidden border-b border-line">
-              <ProjectMedia project={p} sizes="860px" />
+            <div className="relative aspect-[16/7] overflow-hidden border-b border-line">
+              <ProjectMedia project={p} sizes="1080px" />
             </div>
-            <div className="grid gap-7 p-5 sm:p-7 md:grid-cols-[3fr_2fr]">
+            <div className="grid gap-7 p-5 sm:p-8 md:grid-cols-[3fr_2fr] md:gap-10">
               <div>
                 <h2
                   id="project-title"
