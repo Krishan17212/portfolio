@@ -83,8 +83,7 @@ export const OFF_THE_CLOCK = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    // TODO_CONFIRM: start month
-    when: "2024 — Now",
+    when: "Mar 2024 — Now",
     role: "Senior HubSpot CMS Specialist",
     company: "OneMetric (formerly Growtomation)",
     points: [
