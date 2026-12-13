@@ -250,7 +250,7 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: "Client", value: "Birdcreek Roofing" },
       { label: "My role", value: "Frontend + HubSpot API" },
-      { label: "Timeline", value: "May \u2013 Jun 2025" },
+      { label: "Timeline", value: "May \u2013 Nov 2025" },
       { label: "Replaced", value: "TeamUp" },
       { label: "Runs in", value: "Web + HubSpot CRM" },
     ],
