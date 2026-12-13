@@ -255,7 +255,7 @@ export const PROJECTS: Project[] = [
       { label: "Runs in", value: "Web + HubSpot CRM" },
     ],
     about: [
-      "Birdcreek Roofing planned their crews in TeamUp, a separate calendar, while their deals and customers lived in HubSpot. They wanted one place for both. We built a scheduler that runs as its own web app and also inside the HubSpot CRM as an embedded view.",
+      "Birdcreek Roofing planned their crews in TeamUp, a separate calendar, while their deals and customers lived in HubSpot. They wanted one place for both. I built a scheduler that runs as its own web app and also inside the HubSpot CRM as an embedded view.",
       "The office sees every crew as a row and every job as a block on a timeline, by day, week or month. Creating or editing a job opens a form with the deal, date, time, duration, location, crew, area, job type, tags and crew instructions. On save, the job is stored in a custom HubSpot object and linked to its deal and contact, so sales and the office see the same data.",
       "The dropdown options (crews, areas, job types, tags) are read from HubSpot's property settings, so the client can add a new crew or job type in HubSpot and it shows up in the app without a developer. Sign-in uses Firebase, and only people who already exist as HubSpot contacts can sign up.",
     ],
