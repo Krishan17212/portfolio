@@ -195,7 +195,6 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: "Client", value: "Flagship Publishing" },
       { label: "My role", value: "Frontend + CMS" },
-      { label: "Team", value: "2 developers" },
       { label: "Timeline", value: "Dec 2025 \u2013 Feb 2026" },
       { label: "Page modules", value: "35+" },
       { label: "Sites", value: "Multi-domain" },
@@ -251,7 +250,6 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: "Client", value: "Birdcreek Roofing" },
       { label: "My role", value: "Frontend + HubSpot API" },
-      { label: "Team", value: "2 developers" },
       { label: "Timeline", value: "May \u2013 Jun 2025" },
       { label: "Replaced", value: "TeamUp" },
       { label: "Runs in", value: "Web + HubSpot CRM" },
