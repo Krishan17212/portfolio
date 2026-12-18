@@ -328,7 +328,7 @@ export const PROJECTS: Project[] = [
     name: "Tata Communications",
     type: "client",
     year: 2025,
-    image: null,
+    image: "/projects/tata.jpg",
     summary:
       "The whole Tata Communications website, built from scratch on HubSpot, with sign-up and sign-in on Firebase.",
     tagline: "A global enterprise site on HubSpot, with its own sign-in.",
