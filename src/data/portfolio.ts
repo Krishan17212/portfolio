@@ -295,19 +295,20 @@ export const PROJECTS: Project[] = [
     name: "Taskflow",
     type: "fullstack",
     year: 2026,
-    image: null,
+    image: "/projects/taskflow.jpg",
+    imageDark: "/projects/taskflow-dark.jpg",
     summary:
-      "A kanban board for your own tasks with login, drag and drop between columns and a soft light and dark theme.",
-    tagline: "Drag a card, and the database moves with it.",
+      "A calm kanban board for your own tasks. Sign in, add tasks and drag them from yet to start to completed.",
+    tagline: "Plan it. Drag it. Get it done.",
     facts: [
       { label: "Columns", value: "4 status lanes" },
       { label: "Database", value: "Neon Postgres" },
       { label: "Theme", value: "Soft UI, light + dark" },
     ],
     about: [
-      "Taskflow is a todo app laid out as a kanban board. You sign in with Clerk and get your own board with four columns: Yet to start, In progress, Pending and Completed. Cards drag between columns and reorder inside one, and changing the status in the details panel moves the card on the board too.",
-      "Each task has a priority, labels, a due date and a checklist. The sidebar has views like today, upcoming and overdue, plus label filters, and the top bar has search (press / to jump to it) and a priority filter. A stats row shows how much is done with a progress ring.",
-      "Everything runs inside Next.js. Server actions talk to Neon Postgres through Prisma, so it deploys as one app with no separate backend.",
+      "Taskflow is a kanban todo app I built on Next.js 16. You sign in with Clerk and get your own board with four columns: Yet to start, In progress, Pending and Completed. Drag cards between columns or reorder them inside one, and if you change the status in the details panel the card moves on the board too.",
+      "Open any card to set a priority, labels and a due date, write notes and tick off a checklist. The sidebar has views for today, upcoming and overdue plus label filters, the top bar has search (press / to jump to it) and a priority filter, and a stats row with a progress ring shows how your week is going.",
+      "It has a soft neumorphic look in light and dark and works on a phone too. Everything runs inside Next.js: server actions talk to Neon Postgres through Prisma, so it deploys to Vercel as one app with no separate backend.",
     ],
     flow: [
       "User signs in with Clerk",
@@ -337,7 +338,7 @@ export const PROJECTS: Project[] = [
       "dnd-kit",
       "shadcn/ui",
     ],
-    live: null,
+    live: "https://taskflow-three-xi-38.vercel.app/",
     code: "https://github.com/Krishan17212/taskflow",
   },
   {
